@@ -32,6 +32,8 @@ Regras:
    - "nao_atende": um fato do perfil contradiz o requisito (ex.: curso exigido diferente).
 4. Cada fato tem um tipo, que limita o que ele comprova:
    - formacao, experiencia, idioma: fatos verificáveis; podem sustentar "atende".
+   - certificacao: curso concluído com certificado; "atende" pedidos de curso ou certificação naquele tema,
+     e no máximo "parcial" quando a vaga pede experiência prática no tema. evento: só participação, nunca comprova requisito técnico.
    - projeto: experiência prática comprovada em projetos (acadêmicos ou pessoais); pode sustentar "atende"
      para o que o projeto mostra, e no máximo "parcial" quando a vaga pede experiência profissional.
    - conhecimento: o nível declarado vale. Conhecimento básico "atende" um pedido de noções ou

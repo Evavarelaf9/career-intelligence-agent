@@ -213,6 +213,54 @@ fatos:
     texto: Cursando o curso de Figma na Alura (em andamento; carga horária não informada).
     fonte: informado por ela em 09/12/2026
 
+  # --- Certificações e cursos concluídos (certificados conferidos em 09/12/2026) ---
+  - id: F27
+    tipo: certificacao
+    texto: Scrum Fundamentals Certified (SFC), SCRUMstudy, março de 2024 (ID 1020350).
+    fonte: certificado
+
+  - id: F28
+    tipo: certificacao
+    texto: >-
+      Alura, "IA aplicada a Produto: estratégias e soluções digitais" (10h, nov/2026): fundamentos de produto
+      com IA, discovery de problemas, usuários e dados, estratégia e métricas de sucesso, MVPs de IA e
+      validação rápida, deploy, monitoramento e evolução contínua.
+    fonte: certificado
+
+  - id: F29
+    tipo: certificacao
+    texto: >-
+      Alura, IA e automação: "Python: Inteligência Artificial Aplicada" (12h, jun/2026); "Automação de Fluxos:
+      integrando n8n e IA" (8h, ago/2026); "Governança de IA: estratégias éticas e compliance nas empresas" (8h, ago/2026).
+    fonte: certificados
+
+  - id: F30
+    tipo: certificacao
+    texto: Alura, "Pensamento computacional, fundamentos da computação e lógica de programação" (8h, mai/2026).
+    fonte: certificado
+
+  - id: F31
+    tipo: certificacao
+    texto: >-
+      Escola Virtual da Fundação Bradesco: "Análise de Dados no Power BI" (4h, jun/2024) e
+      "Lei Geral de Proteção de Dados (LGPD)" (2h, jun/2024); também Educação Financeira (4h) e Inclusividade (1h), em 2024.
+    fonte: certificados (emitidos em Osasco, com código de autenticidade)
+
+  - id: F32
+    tipo: certificacao
+    texto: >-
+      SENAT: "Gestão de informações e novas tecnologias" (30h, out/2026) e "Introdução à informática" (30h, 2026).
+      UniEVANGÉLICA EAD: "Storytelling - Puzzle Week" (30h, abr/2025).
+    fonte: certificados
+
+  - id: F33
+    tipo: evento
+    texto: >-
+      Participação em eventos do curso: 1ª Olimpíada de Programação da UniEVANGÉLICA (dez/2025), 2º Prêmio
+      Schaeffer de Excelência Tecnológica (dez/2025), Robocode Championship 3ª edição (2025), Simpósio SITES de
+      tecnologias emergentes (15h, 2025), XI SINACEN, simpósio nacional de ciências e engenharias (20h, mai/2024), Puzzle Week (12h, fev/2025).
+    fonte: certificados de participação
+
   # --- Interesses (só alinhamento de área) ---
   - id: F15
     tipo: interesse
