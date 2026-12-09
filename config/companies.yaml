@@ -31,7 +31,8 @@ companies:
   - name: Zenvia
     ats: greenhouse
     board: zenvia
-    status: a_confirmar
+    status: nao_encontrado
+    ativo: false
     prioridade: 2
     notas: >-
       O quadro job-boards.greenhouse.io/zenvia existe, mas a API respondeu 404 no ensaio de 09/12/2026.

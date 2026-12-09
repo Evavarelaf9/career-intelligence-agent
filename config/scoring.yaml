@@ -22,6 +22,11 @@ filtros:
     - coordenador
     - gerente
     - iii
+    - master
+    - expert
+    - arquiteto
+    - arquiteta
+    - architect
 
   # Anos de experiência exigidos a partir dos quais a vaga é descartada.
   anos_experiencia_maximo: 2

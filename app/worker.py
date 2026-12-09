@@ -141,6 +141,7 @@ def run(dry_run: bool = False, no_ai: bool = False) -> RunReport:
         sc = score(job, av, rules, today)
         if sc.total < threshold:
             report.below_threshold += 1
+            report.near.append(Selected(job=job, score=sc, resumo=av.resumo, flags=flags))
             continue
         report.selected.append(Selected(job=job, score=sc, resumo=av.resumo, flags=flags))
         if store and not dry_run:

@@ -7,6 +7,8 @@ content (HTML escapado), offices[].location.
 
 from __future__ import annotations
 
+import httpx
+
 from app.models import Job
 from app.pipeline.normalize import infer_modalidade, infer_nivel
 from app.sources.base import BoardNotFound, Company, Connector, get_json, parse_date
@@ -23,7 +25,10 @@ class GreenhouseConnector(Connector):
         try:
             data = get_json(self.client, f"{BASE}/{company.board}/jobs", content="true")
         except BoardNotFound:
-            data = get_json(self.client, f"{BASE_EU}/{company.board}/jobs", content="true")
+            try:
+                data = get_json(self.client, f"{BASE_EU}/{company.board}/jobs", content="true")
+            except httpx.HTTPError as exc:
+                raise BoardNotFound(company.board) from exc
         return [self.to_job(company, item) for item in data.get("jobs", [])]
 
     @staticmethod

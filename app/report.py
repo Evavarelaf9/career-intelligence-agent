@@ -39,6 +39,7 @@ class RunReport:
     evaluated: int = 0
     selected: list[Selected] = field(default_factory=list)
     below_threshold: int = 0
+    near: list[Selected] = field(default_factory=list)  # avaliadas abaixo do corte, para calibrar
     written: int = 0
     closed_marked: int = 0
     errors: list[str] = field(default_factory=list)
@@ -77,6 +78,10 @@ class RunReport:
                 lines.append(f"| {s.score.total:g} | {s.score.classe} | {cell} | {s.job.company} | {s.job.modalidade.value} |")
         else:
             lines += ["", "Nenhuma vaga nova acima da nota mínima hoje."]
+        if self.near:
+            top = sorted(self.near, key=lambda s: s.score.total, reverse=True)[:8]
+            lines += ["", "**Quase lá (abaixo do corte, só para conferência):**"]
+            lines += [f"- {s.score.total:g} · {s.job.title} · {s.job.company} · {s.job.modalidade.value}" for s in top]
         return "\n".join(lines)
 
     def html(self) -> str:

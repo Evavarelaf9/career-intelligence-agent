@@ -87,3 +87,8 @@ def test_years_about_the_company_are_ignored():
     assert filters.years_required("Há 12 anos de experiência no mercado, a empresa lidera o setor.") is None
     assert filters.years_required("Requisitos: 3 anos de experiência com produto.") == 3
     assert filters.years_required("Experiência: 40 anos de experiência em tudo") is None
+
+
+def test_master_and_architect_titles_are_senior(rules, profile):
+    for title in ("AI Engineer Master", "Arquiteto de Software", "Product Expert"):
+        assert not filters.evaluate(job(title=title, nivel=infer_nivel(title)), rules, profile, TODAY).keep, title

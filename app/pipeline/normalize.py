@@ -9,7 +9,8 @@ ESTAGIO = ["estagio", "estagiario", "estagiaria", "intern", "internship", "estud
 TRAINEE = ["trainee", "jovem profissional"]
 JUNIOR = ["junior", "jr", "entry level", "entry-level", "assistente", "associate"]
 ACIMA = ["senior", "sr", "pleno", "especialista", "staff", "principal", "lead", "lider",
-         "head", "diretor", "director", "coordenador", "gerente", "iii", "ii"]
+         "head", "diretor", "director", "coordenador", "gerente", "iii", "ii", "master", "expert",
+         "arquiteto", "arquiteta", "architect"]
 
 REMOTO = ["remoto", "remote", "home office", "anywhere", "100% remoto", "teletrabalho"]
 HIBRIDO = ["hibrido", "hybrid"]

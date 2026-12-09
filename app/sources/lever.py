@@ -8,19 +8,28 @@ salaryRange, createdAt (não documentado; usado só se existir).
 
 from __future__ import annotations
 
+import httpx
+
 from app.models import Job
 from app.pipeline.normalize import infer_modalidade, infer_nivel
-from app.sources.base import Company, Connector, get_json, parse_date
+from app.sources.base import BoardNotFound, Company, Connector, get_json, parse_date
 from app.text import html_to_text
 
 BASE = "https://api.lever.co/v0/postings"
+BASE_EU = "https://api.eu.lever.co/v0/postings"  # contas hospedadas na região europeia do Lever
 
 
 class LeverConnector(Connector):
     ats = "lever"
 
     def fetch(self, company: Company) -> list[Job]:
-        data = get_json(self.client, f"{BASE}/{company.board}", mode="json")
+        try:
+            data = get_json(self.client, f"{BASE}/{company.board}", mode="json")
+        except BoardNotFound:
+            try:
+                data = get_json(self.client, f"{BASE_EU}/{company.board}", mode="json")
+            except httpx.HTTPError as exc:
+                raise BoardNotFound(company.board) from exc
         return [self.to_job(company, item) for item in data or []]
 
     @staticmethod
