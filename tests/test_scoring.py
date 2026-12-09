@@ -81,3 +81,13 @@ def test_heuristic_never_claims_requirements(profile):
     av = HeuristicEvaluator().evaluate(job("Estágio em Produto", ESTAGIO_PO), profile)
     assert av.requisitos == [] and av.area == "produto_ia"
     assert Nivel.estagio == infer_nivel("Estágio em Produto")
+
+
+def test_courses_in_progress_and_interests_never_count_as_evidence(profile):
+    in_progress = next(f["id"] for f in profile["fatos"] if f["tipo"] == "em_andamento")
+    interest = next(f["id"] for f in profile["fatos"] if f["tipo"] == "interesse")
+    av = avaliacao(reqs=[
+        Requisito(texto="RAG", tipo="obrigatorio", veredito="atende", trecho_da_vaga="RAG", fatos_do_perfil=[in_progress]),
+        Requisito(texto="IA", tipo="obrigatorio", veredito="parcial", trecho_da_vaga="IA", fatos_do_perfil=[interest]),
+    ])
+    assert [r.veredito for r in enforce_evidence(av, profile).requisitos] == ["sem_informacao", "sem_informacao"]

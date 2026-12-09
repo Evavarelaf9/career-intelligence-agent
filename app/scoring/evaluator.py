@@ -34,6 +34,7 @@ Regras:
    - formacao, experiencia, idioma: fatos verificáveis; podem sustentar "atende".
    - certificacao: curso concluído com certificado; "atende" pedidos de curso ou certificação naquele tema,
      e no máximo "parcial" quando a vaga pede experiência prática no tema. evento: só participação, nunca comprova requisito técnico.
+   - em_andamento: curso não concluído; nunca comprova requisito. Pode ser citado no resumo como direção de estudo.
    - projeto: experiência prática comprovada em projetos (acadêmicos ou pessoais); pode sustentar "atende"
      para o que o projeto mostra, e no máximo "parcial" quando a vaga pede experiência profissional.
    - conhecimento: o nível declarado vale. Conhecimento básico "atende" um pedido de noções ou
@@ -68,7 +69,9 @@ def job_prompt(job: Job, limit: int = 12000) -> str:
 
 def enforce_evidence(av: Avaliacao, profile: dict[str, Any]) -> Avaliacao:
     """Rebaixa para 'sem_informacao' todo 'atende'/'parcial' sem fato válido do perfil."""
-    valid = {str(f.get("id")) for f in profile.get("fatos") or []}
+    # Fatos desses tipos nunca sustentam um requisito, diga a IA o que disser.
+    non_evidence = {"interesse", "evento", "em_andamento"}
+    valid = {str(f.get("id")) for f in profile.get("fatos") or [] if f.get("tipo") not in non_evidence}
     fixed: list[Requisito] = []
     for req in av.requisitos:
         cited = [f for f in req.fatos_do_perfil if f in valid]

@@ -45,6 +45,7 @@ cargos_de_interesse:
 # tipo:
 #   formacao | experiencia | idioma            -> fatos verificáveis
 #   projeto                                    -> projeto acadêmico ou pessoal comprovado
+#   certificacao | evento | em_andamento      -> curso concluído, participação, curso em andamento (este nunca comprova)
 #   conhecimento                               -> conhecimento declarado no currículo, com o nível declarado
 #   competencia_declarada                      -> soft skill declarada; não comprova competência técnica
 #   interesse                                  -> só serve para alinhamento de área
@@ -208,10 +209,28 @@ fatos:
       contribuiu com código feito com agentes de IA (revisão de banco de dados e segurança integrada ao repositório em out/2026).
     fonte: confirmação dela em 09/12/2026 e conversa de out/2026
 
+  # --- Cursos em andamento (não comprovam requisito; servem para mostrar direção de estudo) ---
   - id: F26
-    tipo: formacao
-    texto: Cursando o curso de Figma na Alura (em andamento; carga horária não informada).
-    fonte: informado por ela em 09/12/2026
+    tipo: em_andamento
+    texto: >-
+      Cursos em andamento na Alura (dez/2026), produto e design: "Roadmap: como criar e manter o mapa de produto";
+      "Design Sprint 2.0: crie produtos digitais rapidamente"; "Figma: construindo um produto com IA e MCP".
+    fonte: lista de cursos enviada por ela em 09/12/2026
+
+  - id: F36
+    tipo: em_andamento
+    texto: >-
+      Cursos em andamento na Alura (dez/2026), IA: "Arquiteturas RAG com LLMs: embeddings, busca semântica e
+      criação de agentes com LangChain"; "LangChain: técnicas avançadas de RAG"; "Copilot Studio: fundamentos e automação".
+    fonte: lista de cursos enviada por ela em 09/12/2026
+
+  - id: F37
+    tipo: em_andamento
+    texto: >-
+      Cursos em andamento na Alura (dez/2026), programação, dados e segurança: "JavaScript: aprendendo a programar";
+      "Lógica de programação com JavaScript"; "MySQL: conhecendo a ferramenta"; "Gestão de vulnerabilidades:
+      estratégias e práticas de mitigação".
+    fonte: lista de cursos enviada por ela em 09/12/2026
 
   # --- Certificações e cursos concluídos (certificados conferidos em 09/12/2026) ---
   - id: F27
