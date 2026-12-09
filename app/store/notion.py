@@ -143,5 +143,17 @@ class NotionStore:
         body = {"parent": {"type": "data_source_id", "data_source_id": self.data_source_id}, "properties": properties}
         return self._req("POST", "/pages", body)["id"]
 
+    def get_row(self, page_id: str) -> ExistingRow:
+        page = self._req("GET", f"/pages/{page_id}")
+        p = page.get("properties", {})
+        return ExistingRow(page_id=page["id"], title=_plain(p.get("Cargo")), company=_plain(p.get("Empresa")),
+                           url=_plain(p.get("Link")), status=_plain(p.get("Status")))
+
+    def mark_resume_ready(self, page_id: str, resume_name: str) -> None:
+        self._req("PATCH", f"/pages/{page_id}", {"properties": {
+            "Status": {"status": {"name": "Currículo em revisão"}},
+            "Currículo utilizado": _text(resume_name),
+        }})
+
     def set_status(self, page_id: str, status: str) -> None:
         self._req("PATCH", f"/pages/{page_id}", {"properties": {"Status": {"status": {"name": status}}}})

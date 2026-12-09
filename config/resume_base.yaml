@@ -1,0 +1,119 @@
+# Currículo-base. Toda linha cita os fatos de config/profile.yaml que a sustentam.
+# A adaptação por vaga só pode escolher, reordenar e reescrever estas linhas; o
+# validador remove qualquer texto cujo número, tecnologia ou fato não esteja aqui.
+#
+# Telefone, e-mail e LinkedIn não ficam no repositório: vêm das variáveis
+# RESUME_PHONE, RESUME_EMAIL e RESUME_LINKEDIN (GitHub Secrets ou .env local).
+
+nome: Eva Júlia Freire Varela
+cidade: Anápolis, GO
+site: folhear-phi.vercel.app
+
+titulo:
+  texto: Estudante de Engenharia de Software | Produto & IA | Product Design | Scrum (SFC)
+  fatos: [F1, F27, F16, F23]
+
+resumo:
+  texto: >-
+    Estudante de Engenharia de Software (6º período, formatura prevista para dezembro de 2027) e estagiária de TI
+    na Prefeitura de Anápolis desde 2025. Idealizei e conduzo o Folhear, aplicativo publicado e desenvolvido com
+    agentes de IA sob minha supervisão, da prototipação ao backlog e à documentação técnica. Certificada em Scrum
+    (SFC). Busco estágio em Produto, IA aplicada ou Engenharia de Software, com até 6 horas por dia.
+  fatos: [F1, F2, F4, F16, F17, F18, F21, F27]
+
+experiencia:
+  - id: prefeitura
+    cargo: Estagiária de TI
+    organizacao: Prefeitura Municipal de Anápolis
+    periodo: abr/2025 – atual
+    detalhe: Anápolis, GO · presencial
+    itens:
+      - texto: Suporte técnico e atendimento a usuários em ambiente corporativo do setor público.
+        fatos: [F5, F7]
+      - texto: Suporte de redes, manutenção de hardware, infraestrutura de TI e diagnóstico de problemas técnicos.
+        fatos: [F6]
+
+projetos:
+  - id: folhear
+    nome: Folhear — aplicativo de clubes do livro
+    periodo: nov/2026 – atual
+    detalhe: Projeto pessoal · folhear-phi.vercel.app
+    itens:
+      - texto: >-
+          Idealizei o produto e conduzo o desenvolvimento com agentes de IA (Claude Code) sob minha supervisão:
+          defino requisitos, valido o plano de cada etapa e reviso as entregas.
+        fatos: [F16, F17]
+      - texto: Protótipo navegável com 25 telas validadas, regras de negócio e decisões de UX documentadas.
+        fatos: [F18]
+      - texto: Gestão do backlog no GitHub Projects, com 72 cartões organizados em fases e 50 concluídos.
+        fatos: [F19]
+      - texto: Documentação técnica no padrão ABNT, com rastreabilidade de requisito a teste.
+        fatos: [F21]
+      - texto: "Stack: React, TypeScript, Supabase (PostgreSQL com RLS), Vitest, Vercel e GitHub Actions."
+        fatos: [F20]
+  - id: daery
+    nome: Daery — plataforma de mapeamento epidemiológico
+    periodo: "2026"
+    detalhe: Projeto Integrador · equipe de 4 pessoas · Product Designer
+    itens:
+      - texto: >-
+          Criei os fluxos de navegação e os protótipos de baixa, média e alta fidelidade no Figma que serviram
+          de base para o frontend.
+        fatos: [F23]
+      - texto: >-
+          Reescrevi requisitos funcionais, regras de negócio, modelagem de dados e arquitetura, alinhando a
+          especificação ao sistema implementado.
+        fatos: [F24]
+      - texto: >-
+          Contribuí com código feito com agentes de IA na revisão de banco de dados e segurança
+          (Node.js, TypeScript, Prisma, PostgreSQL, JWT).
+        fatos: [F22, F25]
+
+formacao:
+  - curso: Bacharelado em Engenharia de Software
+    instituicao: UniEVANGÉLICA, Anápolis
+    periodo: 2024 – dez/2027
+    fatos: [F1, F2, F35]
+
+certificacoes:
+  - texto: Scrum Fundamentals Certified (SFC) — SCRUMstudy, 2024
+    fatos: [F27]
+    destaque: true
+  - texto: IA aplicada a Produto — Alura, 2026 (10h)
+    fatos: [F28]
+  - texto: "Python: Inteligência Artificial Aplicada — Alura, 2026 (12h)"
+    fatos: [F29]
+  - texto: Automação de Fluxos com n8n e IA — Alura, 2026 (8h)
+    fatos: [F29]
+  - texto: Governança de IA — Alura, 2026 (8h)
+    fatos: [F29]
+  - texto: Pensamento computacional e lógica de programação — Alura, 2026 (8h)
+    fatos: [F30]
+    padrao: false  # fora da versão padrão; a adaptação pode incluir
+  - texto: Gestão de Informações e Novas Tecnologias — SENAT, 2026 (30h)
+    fatos: [F32]
+    padrao: false
+  - texto: Análise de Dados no Power BI (4h) e LGPD (2h) — Fundação Bradesco, 2024
+    fatos: [F31]
+
+em_andamento:
+  texto: RAG com LLMs e LangChain, Roadmap de Produto, Design Sprint 2.0, Figma com IA e MCP (Alura)
+  fatos: [F26, F36]
+
+competencias:
+  - rotulo: Produto e design
+    texto: Scrum, Kanban, requisitos, regras de negócio, backlog, documentação técnica, Figma e protótipos
+    fatos: [F13, F18, F19, F21, F23, F27, F34]
+  - rotulo: IA e automação
+    texto: desenvolvimento com agentes de IA (Claude Code), Claude, Lovable, n8n
+    fatos: [F17, F25, F29, F34]
+  - rotulo: Programação (nível básico)
+    texto: Python, Node.js, C, C++, banco de dados
+    fatos: [F10, F11]
+  - rotulo: Infraestrutura
+    texto: suporte técnico, redes, manutenção de hardware
+    fatos: [F5, F6]
+    padrao: false
+  - rotulo: Idiomas
+    texto: inglês intermediário (cursando avançado), espanhol básico
+    fatos: [F8, F9]

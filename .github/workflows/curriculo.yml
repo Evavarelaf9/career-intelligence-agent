@@ -1,0 +1,63 @@
+name: Currículo para uma vaga
+
+# Rode pela aba Actions → "Currículo para uma vaga" → Run workflow.
+# Informe o link da vaga OU o link da linha da vaga no Notion.
+# O resultado (DOCX, PDF e kit de candidatura) fica em "Artifacts" na página da execução.
+
+on:
+  workflow_dispatch:
+    inputs:
+      vaga:
+        description: "Link da vaga (Greenhouse, Lever, Ashby ou outro site) ou link da linha no Notion"
+        required: true
+        type: string
+      idioma:
+        description: "Idioma do currículo"
+        type: choice
+        options: [auto, pt, en]
+        default: auto
+
+permissions:
+  contents: read
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Instalar o LibreOffice (para o PDF)
+        run: |
+          if ! command -v soffice >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-writer fonts-liberation
+          fi
+
+      - name: Gerar currículo e kit
+        env:
+          VAGA: ${{ inputs.vaga }}
+          IDIOMA: ${{ inputs.idioma }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          RESUME_PHONE: ${{ secrets.RESUME_PHONE }}
+          RESUME_EMAIL: ${{ secrets.RESUME_EMAIL }}
+          RESUME_LINKEDIN: ${{ secrets.RESUME_LINKEDIN }}
+        run: |
+          case "$VAGA" in
+            *notion.so*|*notion.com*) python -m app.resume --notion-page "$VAGA" --lang "$IDIOMA" ;;
+            *) python -m app.resume --url "$VAGA" --lang "$IDIOMA" ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curriculo-${{ github.run_id }}
+          path: out/
+          retention-days: 30

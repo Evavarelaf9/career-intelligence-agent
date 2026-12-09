@@ -89,6 +89,36 @@ Se uma rodada falhar, o GitHub manda e-mail para você.
 - **`config/scoring.yaml`** — pesos, cidades aceitas, termos de área, nota mínima. Se você recusar muitas
   vagas pelo mesmo motivo, é aqui que se corrige.
 
+## Currículo adaptado para uma vaga (Fase 2)
+
+Quando você aprovar uma vaga, gere um currículo feito para ela:
+
+1. Aba **Actions** → **Currículo para uma vaga** → **Run workflow**.
+2. Cole o **link da vaga** ou o **link da linha da vaga no Notion** e escolha o idioma (`auto` detecta pela vaga).
+3. Ao terminar, baixe o pacote em **Artifacts**, na página da execução: currículo em DOCX e PDF e o `kit.md`.
+
+O `kit.md` traz: palavras-chave da vaga que o currículo cobre e as que faltam, perguntas que podem melhorar o
+currículo, um rascunho de carta de apresentação e respostas para perguntas comuns de formulário.
+Se você usou o link do Notion, a linha da vaga passa para **Currículo em revisão**.
+
+**Como a invenção é impedida:** a IA só pode escolher, reordenar e reescrever as linhas de `config/resume_base.yaml`,
+e cada texto precisa citar fatos de `config/profile.yaml`. Depois, o código confere: todo número e toda tecnologia
+que aparecem no texto precisam estar nos fatos citados. O que não passa é removido, a seção volta para o texto do
+currículo-base e o motivo aparece no fim do `kit.md`. Curso em andamento, interesse e evento nunca contam como prova.
+
+O currículo tenta caber em uma página: se passar, as certificações menos relevantes são cortadas (a SFC nunca sai).
+
+Segredos extras para o cabeçalho (o telefone e o e-mail não ficam no código):
+
+| Nome | Valor |
+| --- | --- |
+| `RESUME_PHONE` | seu telefone, como quer que apareça |
+| `RESUME_EMAIL` | seu e-mail |
+| `RESUME_LINKEDIN` | o endereço do seu LinkedIn (opcional) |
+
+Sites que bloqueiam leitura automática (às vezes a Gupy): no seu computador, salve a descrição num arquivo de texto e rode
+`python -m app.resume --text-file vaga.txt --company "Empresa" --title "Cargo"`.
+
 ## Rodar no seu computador (opcional)
 
 ```bash
@@ -106,8 +136,7 @@ pytest                           # testes
   esses sites. Os formatos seguem a documentação oficial de cada ATS, e os testes usam respostas montadas a
   partir dela. Por isso a primeira rodada deve ser um ensaio.
 - Gupy, Workable, LinkedIn e Indeed não têm conector. A busca diária no Claude continua cobrindo essas fontes.
-- Sem painel web, sem geração de currículo e sem ajuste automático de pesos: ficam para as próximas fases
-  (veja o roadmap no doc de análise).
+- Sem painel web e sem ajuste automático de pesos: ficam para as próximas fases (veja o roadmap no doc de análise).
 - Datas: o agendamento usa UTC (10:40 = 7:40 em Brasília). Se o horário de verão voltar, ajuste o `cron`.
 
 ## Estrutura
@@ -118,10 +147,11 @@ app/
   pipeline/     normalização, deduplicação, filtros
   scoring/      avaliação por IA, avaliador heurístico, fórmula
   store/        gravação no Notion
+  resume/       currículo adaptado por vaga, validador anti-invenção, DOCX e PDF
   report.py     resumo em Markdown e HTML
   worker.py     a rodada diária (python -m app.worker)
-config/         empresas, perfil e regras de nota
-tests/          34 testes, com respostas simuladas das APIs
-.github/        busca diária e CI
+config/         empresas, perfil (fatos), currículo-base e regras de nota
+tests/          51 testes, com respostas simuladas das APIs
+.github/        busca diária, currículo por vaga e CI
 docs/           decisões arquiteturais
 ```
