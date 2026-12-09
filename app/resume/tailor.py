@@ -29,15 +29,37 @@ Regras invioláveis:
 """
 
 
-def build_prompt(job: Job, profile: dict[str, Any], base: dict[str, Any], idioma: str) -> str:
-    facts = yaml.safe_dump(profile.get("fatos"), allow_unicode=True, sort_keys=False)
-    base_txt = yaml.safe_dump(base, allow_unicode=True, sort_keys=False)
+def build_prompt(job: Job, profile: dict[str, Any], base: dict[str, Any], idioma: str, compact: bool = False) -> str:
+    """compact=True cabe no limite de entrada do GitHub Models gratuito (cerca de 8 mil tokens)."""
+    if compact:
+        facts = "\n".join(f"{f['id']} [{f.get('tipo', '')}]: {' '.join(str(f.get('texto', '')).split())}"
+                          for f in profile.get("fatos") or [])
+        keep = {k: base[k] for k in ("titulo", "resumo", "experiencia", "projetos", "certificacoes", "competencias")}
+        base_txt = yaml.safe_dump(keep, allow_unicode=True, sort_keys=False, width=200)
+        limit = 6000
+    else:
+        facts = yaml.safe_dump(profile.get("fatos"), allow_unicode=True, sort_keys=False)
+        base_txt = yaml.safe_dump(base, allow_unicode=True, sort_keys=False)
+        limit = 14000
     return (
-        f"Idioma de saída: {idioma}\n\n<fatos_do_perfil>\n{facts}</fatos_do_perfil>\n\n"
+        f"Idioma de saída: {idioma}\n\n<fatos_do_perfil>\n{facts}\n</fatos_do_perfil>\n\n"
         f"<curriculo_base>\n{base_txt}</curriculo_base>\n\n"
         f"Empresa: {job.company}\nCargo: {job.title}\nLocal: {job.location}\n"
-        f"<vaga>\n{job.description[:14000]}\n</vaga>"
+        f"<vaga>\n{job.description[:limit]}\n</vaga>"
     )
+
+
+class GitHubTailor:
+    """Mesma adaptação pelo GitHub Models gratuito, com o prompt compacto."""
+
+    def __init__(self, token: str, model: str):
+        from app.llm import GitHubModels
+
+        self.client = GitHubModels(token, model)
+
+    def tailor(self, job: Job, profile: dict[str, Any], base: dict[str, Any], idioma: str) -> CurriculoAdaptado:
+        cv = self.client.parse(SYSTEM, build_prompt(job, profile, base, idioma, compact=True), CurriculoAdaptado, max_tokens=4000)
+        return cv.model_copy(update={"idioma": idioma})
 
 
 class Tailor:

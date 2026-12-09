@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     anthropic_model: str = "claude-sonnet-5-5"
 
+    # IA gratuita: o GitHub Actions fornece o GITHUB_TOKEN; o workflow pede "models: read".
+    github_token: str | None = None
+    github_model: str = "openai/gpt-4.1-mini"
+
     notion_token: str | None = None
     notion_data_source_id: str = "4303475f-5618-81dd-8d00-000bd19a7124"
     notion_version: str = "2025-09-03"

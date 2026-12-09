@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  models: read  # libera o GitHub Models gratuito para o GITHUB_TOKEN
 
 concurrency:
   group: busca-diaria
@@ -42,7 +43,9 @@ jobs:
 
       - name: Rodar o worker
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional e pago; sem ela usa o GitHub Models
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_MODEL: ${{ vars.GITHUB_MODEL || 'openai/gpt-4.1-mini' }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}

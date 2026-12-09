@@ -87,17 +87,25 @@ def main(argv: list[str] | None = None) -> int:
             job = job_from_text(text, args.company or "Empresa", args.title or "Vaga")
 
     lang = detect_lang(job.description) if args.lang == "auto" else args.lang
-    if args.no_ai or not cfg.anthropic_api_key:
-        if not args.no_ai:
-            print("ANTHROPIC_API_KEY ausente: gerando o currículo-base, sem adaptação.")
-        cv = base_as_tailored(base, "pt")
-        removed: list[str] = []
-    else:
-        from app.resume.tailor import Tailor
+    removed: list[str] = []
+    tailor = None
+    if not args.no_ai:
+        from app.resume.tailor import GitHubTailor, Tailor
 
-        cv = Tailor(cfg.anthropic_api_key, cfg.anthropic_model).tailor(job, profile, base, lang)
-        cv, report = validate(cv, profile, base)
-        removed = report.removidos
+        if cfg.anthropic_api_key:
+            tailor = Tailor(cfg.anthropic_api_key, cfg.anthropic_model)
+        elif cfg.github_token:
+            tailor = GitHubTailor(cfg.github_token, cfg.github_model)
+        else:
+            print("Sem IA configurada (ANTHROPIC_API_KEY ou GITHUB_TOKEN): gerando o currículo-base.")
+    cv = base_as_tailored(base, "pt")
+    if tailor:
+        try:
+            cv, report = validate(tailor.tailor(job, profile, base, lang), profile, base)
+            removed = report.removidos
+        except Exception as exc:  # limite gratuito, resposta inválida: entrega o currículo-base
+            print(f"Adaptação pela IA falhou ({type(exc).__name__}: {str(exc)[:200]}). Gerando o currículo-base.")
+            removed = [f"adaptação pela IA não concluída: {str(exc)[:160]}"]
 
     folder = Path(args.out) / f"{slug(job.company)}-{slug(job.title)}"
     stamp = datetime.now().strftime("%Y-%m-%d")

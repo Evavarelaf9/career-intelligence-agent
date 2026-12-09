@@ -44,15 +44,18 @@ Faça na ordem. Tudo leva uns 30 minutos.
 5. Abra o banco "Assistente de Carreira — Vagas e Candidaturas" → menu `…` no canto → **Conexões** →
    adicione "Career Agent". Sem isso, a integração não enxerga o banco.
 
-### 3. Chave da IA (opcional, mas recomendada)
+### 3. IA gratuita (nada a fazer)
 
-1. Acesse console.anthropic.com, crie uma conta e adicione um pouco de crédito.
-2. Em "API Keys", crie uma chave e copie (começa com `sk-ant-`).
-3. Sem essa chave o robô funciona com um avaliador simples, que **não** analisa requisitos. As notas ficam
-   mais grosseiras e as Observações avisam isso.
+A avaliação das vagas e a adaptação do currículo usam o **GitHub Models**, que é gratuito para contas pessoais,
+com limite diário de uso. O próprio GitHub Actions entrega o acesso (permissão `models: read` nos workflows):
+não há chave para criar nem cartão para cadastrar. O modelo padrão é `openai/gpt-4.1-mini`; para trocar, crie a
+variável `GITHUB_MODEL` em Settings → Secrets and variables → Actions → Variables.
 
-Custo esperado: só vagas que passam pelos filtros vão para a IA, até 40 por dia, e cada vaga é avaliada uma
-vez só (fica em cache). Meça no primeiro mês na própria página de uso do console.
+Limites do plano gratuito: o worker avalia até 40 vagas por dia e guarda cada avaliação em cache, para não gastar
+duas vezes. Se o limite diário acabar, as vagas restantes ficam para o dia seguinte. Se a adaptação do currículo
+não couber no limite, o workflow entrega o currículo-base e avisa no kit.
+
+**Opcional e pago:** com o segredo `ANTHROPIC_API_KEY`, o Claude passa a ser usado no lugar do GitHub Models.
 
 ### 4. Segredos no GitHub
 
@@ -61,7 +64,7 @@ No repositório: **Settings → Secrets and variables → Actions → New reposi
 | Nome | Valor | Obrigatório |
 | --- | --- | --- |
 | `NOTION_TOKEN` | o segredo da integração do Notion | Sim |
-| `ANTHROPIC_API_KEY` | a chave da Anthropic | Recomendado |
+| `ANTHROPIC_API_KEY` | chave da Anthropic, só se quiser usar o Claude (pago) | Não |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_TO` | dados de um e-mail para mandar o resumo | Não |
 
 Para Gmail, use `smtp.gmail.com`, porta `587` e uma **senha de app** (não a sua senha normal), criada em

@@ -60,7 +60,7 @@ def profile_prompt(profile: dict[str, Any]) -> str:
     return yaml.safe_dump(keep, allow_unicode=True, sort_keys=False)
 
 
-def job_prompt(job: Job, limit: int = 12000) -> str:
+def job_prompt(job: Job, limit: int = 9000) -> str:
     return (
         f"Empresa: {job.company}\nCargo: {job.title}\nLocal: {job.location}\n"
         f"Modalidade: {job.modalidade.value}\n\n<vaga>\n{job.description[:limit]}\n</vaga>"
@@ -106,27 +106,42 @@ class AnthropicEvaluator:
         key = self._key(job, profile)
         if key in self.cache:
             return enforce_evidence(Avaliacao.model_validate(self.cache[key]), profile)
-        resp = self.client.messages.parse(
-            model=self.model,
-            max_tokens=3000,
-            system=SYSTEM,
-            messages=[{
-                "role": "user",
-                "content": f"<perfil>\n{profile_prompt(profile)}</perfil>\n\n{job_prompt(job)}",
-            }],
-            output_format=Avaliacao,
-        )
+        parsed = self._ask(f"<perfil>\n{profile_prompt(profile)}</perfil>\n\n{job_prompt(job)}")
         self.calls += 1
-        parsed = resp.parsed_output
-        if parsed is None:
-            raise ValueError("A IA não devolveu uma avaliação válida.")
         self.cache[key] = parsed.model_dump()
         return enforce_evidence(parsed, profile)
+
+    def _ask(self, user: str) -> Avaliacao:
+        resp = self.client.messages.parse(
+            model=self.model, max_tokens=3000, system=SYSTEM,
+            messages=[{"role": "user", "content": user}], output_format=Avaliacao,
+        )
+        if resp.parsed_output is None:
+            raise ValueError("A IA não devolveu uma avaliação válida.")
+        return resp.parsed_output
 
     def save_cache(self) -> None:
         if self.cache_path:
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             self.cache_path.write_text(json.dumps(self.cache, ensure_ascii=False), encoding="utf-8")
+
+
+class GitHubModelsEvaluator(AnthropicEvaluator):
+    """Mesma avaliação, pelo GitHub Models gratuito. Mesmo cache e mesma regra anti-invenção."""
+
+    name = "github-models"
+
+    def __init__(self, token: str, model: str, cache_path: Path | None = None):
+        from app.llm import GitHubModels
+
+        self.client = GitHubModels(token, model)
+        self.model = model
+        self.cache_path = cache_path
+        self.cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path and cache_path.exists() else {}
+        self.calls = 0
+
+    def _ask(self, user: str) -> Avaliacao:
+        return self.client.parse(SYSTEM, user, Avaliacao)
 
 
 class HeuristicEvaluator:
@@ -161,7 +176,11 @@ class HeuristicEvaluator:
         )
 
 
-def make_evaluator(api_key: str | None, model: str, cache_path: Path | None) -> Evaluator:
+def make_evaluator(api_key: str | None, model: str, cache_path: Path | None,
+                   github_token: str | None = None, github_model: str = "openai/gpt-4.1-mini") -> Evaluator:
+    """Ordem: chave da Anthropic (paga) > GitHub Models (gratuito) > heurístico (sem IA)."""
     if api_key:
         return AnthropicEvaluator(api_key, model, cache_path)
+    if github_token:
+        return GitHubModelsEvaluator(github_token, github_model, cache_path)
     return HeuristicEvaluator()
