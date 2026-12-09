@@ -261,6 +261,20 @@ fatos:
       tecnologias emergentes (15h, 2025), XI SINACEN, simpósio nacional de ciências e engenharias (20h, mai/2024), Puzzle Week (12h, fev/2025).
     fonte: certificados de participação
 
+  # --- LinkedIn (capturas de tela enviadas por ela em 09/12/2026) ---
+  - id: F34
+    tipo: conhecimento
+    texto: >-
+      Ferramentas declaradas: Figma para prototipação de interfaces e jornadas; Claude e Lovable para
+      prototipação e desenvolvimento assistido por IA; n8n para automação de fluxos; Scrum e Kanban
+      para organização de demandas.
+    fonte: LinkedIn, seção Sobre
+
+  - id: F35
+    tipo: formacao
+    texto: Graduação em Engenharia de Software de jan/2024 a dez/2027 (conforme o LinkedIn).
+    fonte: LinkedIn, Formação acadêmica
+
   # --- Interesses (só alinhamento de área) ---
   - id: F15
     tipo: interesse
