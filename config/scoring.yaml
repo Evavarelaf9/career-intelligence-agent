@@ -23,6 +23,9 @@ filtros:
     - gerente
     - iii
     - master
+    - mid
+    - mid level
+    - mid-level
     - expert
     - arquiteto
     - arquiteta
@@ -129,4 +132,4 @@ classes:
 nota_minima_para_registrar: 60
 # Sem IA (avaliador heurístico), a nota não olha os requisitos e vai no máximo a 80.
 # O corte é mais alto para mandar ao Notion só o que tem cara de estágio ou júnior na área.
-nota_minima_heuristica: 68
+nota_minima_heuristica: 64

@@ -82,9 +82,12 @@ companies:
   - name: CloudWalk
     ats: lever
     board: cloudwalk
-    status: verificado
+    status: nao_encontrado
+    ativo: false
     prioridade: 2
-    notas: Corrigido em 09/12/2026 (usa Lever, não Greenhouse). Tem vagas de aprendiz remoto.
+    notas: >-
+      A página jobs.lever.co/cloudwalk existe, mas a API pública respondeu 404 nas duas regiões
+      (09/12/2026); a empresa provavelmente desligou a API. A busca diária no Claude cobre a página.
 
   - name: QuintoAndar
     ats: greenhouse
