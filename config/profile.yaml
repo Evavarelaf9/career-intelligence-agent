@@ -20,7 +20,7 @@ formacao:
 ingles: intermediario
 
 # Horas por dia disponíveis para estágio (ex.: 6). Vazio = sem informação.
-horas_por_dia: ""
+horas_por_dia: 6
 
 cargos_de_interesse:
   - Product Owner
