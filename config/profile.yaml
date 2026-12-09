@@ -44,6 +44,7 @@ cargos_de_interesse:
 #
 # tipo:
 #   formacao | experiencia | idioma            -> fatos verificáveis
+#   projeto                                    -> projeto acadêmico ou pessoal comprovado
 #   conhecimento                               -> conhecimento declarado no currículo, com o nível declarado
 #   competencia_declarada                      -> soft skill declarada; não comprova competência técnica
 #   interesse                                  -> só serve para alinhamento de área
@@ -136,6 +137,81 @@ fatos:
       proatividade e autonomia; gestão de prioridades e compromisso com prazos; pensamento inovador
       voltado a tecnologia e automação; alinhar visão técnica às necessidades de negócio; resiliência sob pressão.
     fonte: currículo, seção Soft Skills
+
+  # --- Projetos (confirmados por ela em 09/12/2026) ---
+  - id: F16
+    tipo: projeto
+    texto: >-
+      Folhear (projeto pessoal, desde nov/2026): idealizou e conduz um app de clubes do livro publicado em
+      folhear-phi.vercel.app, com clubes, check-in diário de leitura, chat, estante e votação anual de livros.
+    fonte: repositório Evavarelaf9/folhear e confirmação dela
+
+  - id: F17
+    tipo: projeto
+    texto: >-
+      Folhear: desenvolvido com agentes de IA (Claude Code) sob a supervisão dela; ela define o produto,
+      valida o plano de cada etapa e revisa as entregas.
+    fonte: confirmação dela em 09/12/2026
+
+  - id: F18
+    tipo: projeto
+    texto: >-
+      Folhear: definição de produto com protótipo navegável de 25 telas validadas, requisitos, regras de
+      negócio e decisões de UX registradas no briefing do projeto.
+    fonte: repositório (CLAUDE.md e DOCUMENTACAO/)
+
+  - id: F19
+    tipo: projeto
+    texto: Folhear, gestão ágil do backlog no GitHub Projects, com 72 cartões organizados em fases e 50 concluídos em dez/2026.
+    fonte: issues do repositório em 09/12/2026
+
+  - id: F20
+    tipo: projeto
+    texto: >-
+      Folhear, stack do produto: React, TypeScript, Vite, Supabase (PostgreSQL com Row Level Security),
+      PWA, testes com Vitest, deploy na Vercel e integração contínua no GitHub Actions.
+    fonte: package.json e configuração do repositório
+
+  - id: F21
+    tipo: projeto
+    texto: >-
+      Folhear: documentação técnica como relatório de portfólio no padrão ABNT, com matriz de rastreabilidade
+      de requisito, caso de uso, código e teste.
+    fonte: DOCUMENTACAO/README.md e RASTREABILIDADE.md
+
+  - id: F22
+    tipo: projeto
+    texto: >-
+      Daery (Projeto Integrador em equipe de 4 pessoas, 5º e 6º períodos): plataforma web de mapeamento
+      epidemiológico com mapa interativo, filtros por doença, região e período e alertas de incidência, usando
+      dados reais do InfoDengue. Backend em Node.js com TypeScript, Prisma, PostgreSQL e autenticação JWT.
+    fonte: documento de especificação do Daery e conversas de out e nov/2026
+
+  - id: F23
+    tipo: projeto
+    texto: >-
+      Daery: Product Designer da equipe; criou os fluxos de navegação e os protótipos de baixa, média e alta
+      fidelidade no Figma que serviram de base para o frontend.
+    fonte: resumo individual do semestre (nov/2026)
+
+  - id: F24
+    tipo: projeto
+    texto: >-
+      Daery: no 6º período, reescreveu requisitos funcionais, regras de negócio, modelagem de dados e
+      arquitetura no documento de especificação, alinhando-o ao sistema implementado, e atualizou o cronograma.
+    fonte: histórico de versões do documento do Daery
+
+  - id: F25
+    tipo: projeto
+    texto: >-
+      Daery: o código foi desenvolvido pela equipe combinando programação humana e agentes de IA; ela também
+      contribuiu com código feito com agentes de IA (revisão de banco de dados e segurança integrada ao repositório em out/2026).
+    fonte: confirmação dela em 09/12/2026 e conversa de out/2026
+
+  - id: F26
+    tipo: formacao
+    texto: Cursando o curso de Figma na Alura (em andamento; carga horária não informada).
+    fonte: informado por ela em 09/12/2026
 
   # --- Interesses (só alinhamento de área) ---
   - id: F15
