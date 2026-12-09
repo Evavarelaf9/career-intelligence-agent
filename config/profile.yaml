@@ -1,0 +1,57 @@
+# Perfil usado pela avaliação. A regra é simples: só entra aqui o que é
+# verdade e pode ser comprovado. Campo vazio = "sem informação" na avaliação,
+# nunca um palpite.
+
+nome: Eva Júlia
+cidade: Anápolis-GO
+
+formacao:
+  curso: Engenharia de Software
+  periodo_atual: 6
+  # Preencha no formato AAAA-MM (ex.: 2027-12). Enquanto estiver vazio,
+  # vagas que exigem janela de formatura NÃO são eliminadas, mas aparecem
+  # marcadas como "sem informação".
+  previsao_formatura: ""
+
+# Nível de inglês: "", basico, intermediario, avancado, fluente
+ingles: ""
+
+# Horas por dia disponíveis para estágio (ex.: 6). Vazio = sem informação.
+horas_por_dia: ""
+
+cargos_de_interesse:
+  - Product Owner
+  - Product Analyst
+  - Product Manager
+  - Product Operations
+  - Analista de Produto
+  - Assistente de Produto
+  - AI Analyst
+  - AI Operations
+  - Automação de Processos
+  - Analista de Sistemas
+  - Analista de Requisitos
+  - Business Analyst
+  - Engenharia de Software
+  - Analista de Dados
+
+# Fatos comprovados. A IA só pode marcar um requisito como "atende" citando
+# o id de um fato daqui. Quando chegar o currículo, esta lista cresce.
+fatos:
+  - id: F1
+    tipo: formacao
+    texto: Cursando Engenharia de Software, 6º período.
+  - id: F2
+    tipo: experiencia
+    texto: Estagiária de TI (atual).
+  - id: F3
+    tipo: interesse
+    texto: >-
+      Interesse declarado em Product Management, IA aplicada a negócios,
+      agentes de IA, automação de processos, análise de sistemas e dados.
+  - id: F4
+    tipo: competencia_declarada
+    texto: >-
+      Competências que ela declara: liderança, comunicação, criatividade,
+      resolução de problemas, pensamento analítico, organização e planejamento,
+      traduzir necessidades de usuários em soluções.

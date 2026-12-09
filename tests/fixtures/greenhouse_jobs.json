@@ -1,0 +1,84 @@
+{
+ "jobs": [
+  {
+   "id": 7001,
+   "internal_job_id": 1,
+   "title": "Pessoa Estagiária de Inteligência Artificial e Inovação",
+   "updated_at": "2026-12-01T10:00:00-03:00",
+   "first_published": "2026-12-01T10:00:00-03:00",
+   "requisition_id": "107901",
+   "location": {
+    "name": "Remoto"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/exemplo/jobs/7001?gh_src=abc",
+   "language": "pt",
+   "metadata": [],
+   "departments": [
+    {
+     "id": 1,
+     "name": "Inovação"
+    }
+   ],
+   "offices": [
+    {
+     "id": 2,
+     "name": "Brasil",
+     "location": "Brasil"
+    }
+   ],
+   "content": "&lt;p&gt;Programa de estágio com mentoria e trilha de desenvolvimento.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cursando Engenharia de Software, Ciência da Computação ou áreas correlatas&lt;/li&gt;&lt;li&gt;Formatura prevista entre jul/2027 e dez/2028&lt;/li&gt;&lt;li&gt;Interesse em IA generativa e automação&lt;/li&gt;&lt;/ul&gt;"
+  },
+  {
+   "id": 7002,
+   "internal_job_id": 2,
+   "title": "Senior Product Owner",
+   "updated_at": "2026-12-02T10:00:00Z",
+   "first_published": "2026-12-02T10:00:00Z",
+   "location": {
+    "name": "Remoto"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/exemplo/jobs/7002",
+   "metadata": [],
+   "content": "&lt;p&gt;Product Owner com 10 anos de experiência em Python e IA.&lt;/p&gt;"
+  },
+  {
+   "id": 7003,
+   "internal_job_id": 3,
+   "title": "Estágio em Marketing",
+   "updated_at": "2026-12-02T10:00:00Z",
+   "first_published": "2026-12-02T10:00:00Z",
+   "location": {
+    "name": "Remoto"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/exemplo/jobs/7003",
+   "metadata": [],
+   "content": "&lt;p&gt;Campanhas.&lt;/p&gt;"
+  },
+  {
+   "id": 7004,
+   "internal_job_id": 4,
+   "title": "Analista de Produto Júnior",
+   "updated_at": "2026-12-03T10:00:00Z",
+   "first_published": "2026-12-03T10:00:00Z",
+   "location": {
+    "name": "São Paulo, SP - Híbrido"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/exemplo/jobs/7004",
+   "metadata": [],
+   "content": "&lt;p&gt;3 dias no escritório.&lt;/p&gt;"
+  },
+  {
+   "id": 7005,
+   "internal_job_id": 5,
+   "title": "Estágio em Desenvolvimento de Software",
+   "updated_at": "2026-09-01T10:00:00Z",
+   "first_published": "2026-09-01T10:00:00Z",
+   "location": {
+    "name": "Remoto"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/exemplo/jobs/7005",
+   "metadata": [],
+   "content": "&lt;p&gt;Vaga antiga.&lt;/p&gt;"
+  }
+ ]
+}

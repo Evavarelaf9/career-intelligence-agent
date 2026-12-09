@@ -1,0 +1,15 @@
+[project]
+name = "career-intelligence-agent"
+version = "0.2.0"
+description = "Agente pessoal que busca, filtra e avalia vagas de estágio e júnior todos os dias."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

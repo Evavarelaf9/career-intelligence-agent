@@ -1,0 +1,160 @@
+# Empresas-alvo monitoradas diariamente.
+#
+# ats: greenhouse | lever | ashby
+# board: identificador público do quadro de vagas da empresa
+#   - Greenhouse: job-boards.greenhouse.io/<board>
+#   - Lever:      jobs.lever.co/<board>
+#   - Ashby:      jobs.ashbyhq.com/<board>
+# status:
+#   - verificado: o quadro foi encontrado com vagas publicadas em dez/2026
+#   - a_confirmar: a empresa provavelmente usa esse ATS, mas o identificador
+#     não foi conferido. Se o worker registrar "quadro não encontrado",
+#     corrija o board ou desative a linha.
+# prioridade: 1 (alta) a 3 (baixa). Só aparece no relatório.
+
+companies:
+  # --- Verificados ---
+  - name: Zup Innovation
+    ats: greenhouse
+    board: zupinnovation
+    status: verificado
+    prioridade: 1
+    notas: Remoto por padrão; publicou estágio em IA e Inovação em out/2026.
+
+  - name: RD Station
+    ats: greenhouse
+    board: rdstation
+    status: verificado
+    prioridade: 1
+
+  - name: Zenvia
+    ats: greenhouse
+    board: zenvia
+    status: verificado
+    prioridade: 2
+    notas: Tem vagas júnior remotas.
+
+  - name: Blip
+    ats: greenhouse
+    board: blip-global
+    status: verificado
+    prioridade: 1
+    notas: Programa de estágio em tecnologia (bolsa de R$ 2.300 em 2026).
+
+  - name: Enter
+    ats: ashby
+    board: enter-ai
+    status: verificado
+    prioridade: 1
+    notas: IA aplicada; estágio 2027 exige mudança para SP.
+
+  - name: CI&T
+    ats: lever
+    board: ciandt
+    status: verificado
+    prioridade: 1
+    notas: Muitas vagas remotas no Brasil; time de IA e agentes.
+
+  - name: Zippi
+    ats: lever
+    board: zippi
+    status: verificado
+    prioridade: 2
+    notas: Banco de talentos de estágio remoto.
+
+  # --- A confirmar (identificador provável, ainda não conferido) ---
+  - name: Nubank
+    ats: greenhouse
+    board: nubank
+    status: a_confirmar
+    prioridade: 1
+
+  - name: C6 Bank
+    ats: greenhouse
+    board: c6bank
+    status: a_confirmar
+    prioridade: 2
+
+  - name: CloudWalk
+    ats: greenhouse
+    board: cloudwalk
+    status: a_confirmar
+    prioridade: 2
+
+  - name: QuintoAndar
+    ats: greenhouse
+    board: quintoandar
+    status: a_confirmar
+    prioridade: 1
+
+  - name: Hotmart
+    ats: greenhouse
+    board: hotmart
+    status: a_confirmar
+    prioridade: 2
+
+  - name: EBANX
+    ats: greenhouse
+    board: ebanx
+    status: a_confirmar
+    prioridade: 2
+
+  - name: Wildlife Studios
+    ats: greenhouse
+    board: wildlifestudios
+    status: a_confirmar
+    prioridade: 3
+
+  - name: VTEX
+    ats: greenhouse
+    board: vtex
+    status: a_confirmar
+    prioridade: 2
+
+  - name: Creditas
+    ats: lever
+    board: creditas
+    status: a_confirmar
+    prioridade: 2
+    notas: Programa de Estágio "Builders".
+
+  - name: Loft
+    ats: lever
+    board: loft
+    status: a_confirmar
+    prioridade: 3
+
+  - name: Olist
+    ats: lever
+    board: olist
+    status: a_confirmar
+    prioridade: 3
+
+  - name: Cora
+    ats: ashby
+    board: cora
+    status: a_confirmar
+    prioridade: 2
+
+  - name: Tractian
+    ats: ashby
+    board: tractian
+    status: a_confirmar
+    prioridade: 2
+
+# Empresas cujo ATS ainda não tem conector (Gupy, Workable). Ficam aqui
+# para não se perderem; a busca diária no Claude cobre essas fontes por enquanto.
+fora_do_escopo:
+  - name: BigDataCorp
+    ats: workable
+    board: bigdatacorp
+    notas: Estágio em Gestão de Produto (remoto) publicado em jul/2026.
+  - name: Galoá (Chuva Inc.)
+    ats: workable
+    board: chuva-inc
+  - name: iFood
+    ats: gupy
+  - name: Vivo
+    ats: gupy
+  - name: Gaudium
+    ats: gupy

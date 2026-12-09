@@ -1,0 +1,67 @@
+name: Busca diária de vagas
+
+on:
+  schedule:
+    # 10:40 UTC = 7:40 em Brasília (UTC-3, sem horário de verão).
+    # O GitHub pode atrasar execuções agendadas em alguns minutos.
+    - cron: "40 10 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Ensaio: não grava no Notion nem envia e-mail"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: busca-diaria
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Guarda as avaliações já feitas pela IA entre uma rodada e outra (economiza chamadas).
+      - uses: actions/cache@v4
+        with:
+          path: state/ai_cache.json
+          key: ai-cache-${{ github.run_id }}
+          restore-keys: ai-cache-
+
+      - name: Rodar o worker
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m app.worker --dry-run
+          else
+            python -m app.worker
+          fi
+
+      - name: Guardar o relatório da rodada
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-${{ github.run_id }}
+          path: state/last_run.*
+          retention-days: 14

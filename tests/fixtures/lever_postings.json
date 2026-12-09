@@ -1,0 +1,40 @@
+[
+ {
+  "id": "a1b2c3",
+  "text": "Estágio em Produto",
+  "hostedUrl": "https://jobs.lever.co/exemplo/a1b2c3",
+  "applyUrl": "https://jobs.lever.co/exemplo/a1b2c3/apply",
+  "categories": {
+   "location": "Brasil",
+   "commitment": "Intern",
+   "team": "Produto",
+   "allLocations": [
+    "Brasil"
+   ]
+  },
+  "country": "BR",
+  "workplaceType": "remote",
+  "descriptionPlain": "Você vai apoiar o time de produto em discovery e backlog.",
+  "lists": [
+   {
+    "text": "Requisitos",
+    "content": "<li>Cursando Engenharia ou Sistemas</li><li>Inglês intermediário</li>"
+   }
+  ],
+  "additionalPlain": "Possibilidade de efetivação.",
+  "createdAt": 1796472000000
+ },
+ {
+  "id": "d4e5f6",
+  "text": "Desenvolvedor Júnior",
+  "hostedUrl": "https://jobs.lever.co/exemplo/d4e5f6",
+  "categories": {
+   "location": "Lisboa",
+   "commitment": "Full-time"
+  },
+  "country": "PT",
+  "workplaceType": "on-site",
+  "descriptionPlain": "Presencial em Lisboa.",
+  "lists": []
+ }
+]

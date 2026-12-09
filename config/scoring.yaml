@@ -1,0 +1,124 @@
+# Regras de filtro e pesos da nota. Ajuste aqui, não no código.
+
+filtros:
+  # Vagas publicadas há mais tempo que isso são descartadas.
+  idade_maxima_dias: 45
+
+  # Termos no título que indicam nível acima do alvo (comparação sem acentos,
+  # em minúsculas, por palavra inteira).
+  niveis_excluidos:
+    - senior
+    - sr
+    - pleno
+    - especialista
+    - specialist
+    - staff
+    - principal
+    - lead
+    - lider
+    - head
+    - diretor
+    - director
+    - coordenador
+    - gerente
+    - iii
+
+  # Anos de experiência exigidos a partir dos quais a vaga é descartada.
+  anos_experiencia_maximo: 2
+
+  # O título precisa ter pelo menos um destes termos para seguir adiante.
+  termos_de_area:
+    - produto
+    - product
+    - po
+    - software
+    - desenvolvimento
+    - desenvolvedor
+    - desenvolvedora
+    - developer
+    - engenharia
+    - engenheiro
+    - engenheira
+    - engineer
+    - engineering
+    - dados
+    - data
+    - ia
+    - ai
+    - inteligencia artificial
+    - automacao
+    - automation
+    - sistemas
+    - requisitos
+    - business analyst
+    - analista de negocios
+    - tecnologia
+    - ti
+    - it
+    - projetos
+    - inovacao
+    - operations
+    - ops
+
+  # Cidades aceitas para vagas híbridas ou presenciais.
+  cidades_aceitas:
+    - anapolis
+    - goiania
+    - aparecida de goiania
+    - senador canedo
+    - trindade
+
+  # Vagas remotas: países aceitos (texto livre do local). Vazio = aceita
+  # remoto sem país informado.
+  paises_remoto:
+    - brasil
+    - brazil
+    - latam
+    - latin america
+    - america latina
+    - south america
+
+# Pesos em pontos percentuais (somam 100).
+pesos:
+  obrigatorios: 35
+  alinhamento: 20
+  nivel: 15
+  modalidade: 10
+  aprendizado: 10
+  diferenciais: 5
+  recencia: 5
+
+# Valor de cada veredito por requisito.
+vereditos:
+  atende: 1.0
+  parcial: 0.5
+  sem_informacao: 0.3
+  nao_atende: 0.0
+
+alinhamento:
+  produto_ia: 1.0
+  engenharia_dados: 0.8
+  ti_geral: 0.5
+  suporte: 0.3
+  outra: 0.1
+
+nivel:
+  estagio: 1.0
+  trainee: 1.0
+  junior: 0.8
+  desconhecido: 0.6
+  junior_com_experiencia: 0.4
+
+modalidade:
+  remoto: 1.0
+  hibrido_local: 0.9
+  presencial_local: 0.7
+  desconhecida: 0.5
+
+classes:
+  excelente: 90
+  boa: 75
+  moderada: 60
+
+# Só vai para o Notion a vaga com nota igual ou maior que esta.
+nota_minima_para_registrar: 60
