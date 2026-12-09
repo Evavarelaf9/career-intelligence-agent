@@ -71,7 +71,8 @@ def test_graduation_window_parsing():
 
 
 def test_unknown_graduation_only_flags(rules, profile):
-    d = filters.evaluate(job(description="Formatura entre jul/2027 e dez/2028."), rules, profile, TODAY)
+    p = {**profile, "formacao": {**profile["formacao"], "previsao_formatura": ""}}
+    d = filters.evaluate(job(description="Formatura entre jul/2027 e dez/2028."), rules, p, TODAY)
     assert d.keep and any("previsão não informada" in f for f in d.flags)
 
 

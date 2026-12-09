@@ -30,7 +30,14 @@ Regras:
    - "parcial": um fato cobre parte do requisito.
    - "sem_informacao": o perfil não diz nada sobre isso (ex.: inglês, ferramenta específica). Use isto em vez de supor.
    - "nao_atende": um fato do perfil contradiz o requisito (ex.: curso exigido diferente).
-4. Interesse declarado não comprova competência técnica: use-o só para alinhamento de área.
+4. Cada fato tem um tipo, que limita o que ele comprova:
+   - formacao, experiencia, idioma: fatos verificáveis; podem sustentar "atende".
+   - conhecimento: o nível declarado vale. Conhecimento básico "atende" um pedido de noções ou
+     conhecimento básico, e é no máximo "parcial" quando a vaga pede domínio, experiência ou nível intermediário.
+   - competencia_declarada: só serve para requisitos comportamentais (comunicação, trabalho em equipe etc.),
+     e no máximo como "parcial".
+   - interesse: nunca comprova requisito; use só para alinhamento de área.
+   Um nível de idioma inferior ao pedido é "nao_atende" (ex.: inglês intermediário quando a vaga exige avançado).
 5. Sinais de aprendizado só contam se estiverem escritos na vaga.
 """
 

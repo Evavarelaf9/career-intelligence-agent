@@ -1,20 +1,23 @@
 # Perfil usado pela avaliação. A regra é simples: só entra aqui o que é
 # verdade e pode ser comprovado. Campo vazio = "sem informação" na avaliação,
 # nunca um palpite.
+#
+# Fonte: currículo "Currículo Oficial Eva Júlia - TI" e informações dadas por ela
+# em 09/12/2026. Telefone, e-mail e endereço ficam fora deste arquivo de propósito.
 
-nome: Eva Júlia
+nome: Eva Júlia Freire Varela
 cidade: Anápolis-GO
 
 formacao:
   curso: Engenharia de Software
+  instituicao: Universidade Evangélica de Goiás, campus Anápolis
   periodo_atual: 6
-  # Preencha no formato AAAA-MM (ex.: 2027-12). Enquanto estiver vazio,
-  # vagas que exigem janela de formatura NÃO são eliminadas, mas aparecem
-  # marcadas como "sem informação".
-  previsao_formatura: ""
+  # Formato AAAA-MM. Informada por ela em 09/12/2026.
+  # Atenção: o currículo atual diz "2024 - 2028"; vale corrigir para "2024 - 2027".
+  previsao_formatura: "2027-12"
 
 # Nível de inglês: "", basico, intermediario, avancado, fluente
-ingles: ""
+ingles: intermediario
 
 # Horas por dia disponíveis para estágio (ex.: 6). Vazio = sem informação.
 horas_por_dia: ""
@@ -34,24 +37,110 @@ cargos_de_interesse:
   - Business Analyst
   - Engenharia de Software
   - Analista de Dados
+  - Cloud Computing
 
-# Fatos comprovados. A IA só pode marcar um requisito como "atende" citando
-# o id de um fato daqui. Quando chegar o currículo, esta lista cresce.
+# Fatos comprovados. A IA só pode marcar um requisito como "atende" ou "parcial"
+# citando o id de um fato daqui.
+#
+# tipo:
+#   formacao | experiencia | idioma            -> fatos verificáveis
+#   conhecimento                               -> conhecimento declarado no currículo, com o nível declarado
+#   competencia_declarada                      -> soft skill declarada; não comprova competência técnica
+#   interesse                                  -> só serve para alinhamento de área
+# nivel (quando houver): basico | intermediario | avancado
 fatos:
+  # --- Formação ---
   - id: F1
     tipo: formacao
-    texto: Cursando Engenharia de Software, 6º período.
+    texto: Cursando Engenharia de Software na Universidade Evangélica de Goiás (campus Anápolis), 6º período, início em 2024.
+    fonte: currículo, seção Education
+
   - id: F2
-    tipo: experiencia
-    texto: Estagiária de TI (atual).
+    tipo: formacao
+    texto: Previsão de formatura em dezembro de 2027.
+    fonte: informado por ela em 09/12/2026
+
   - id: F3
-    tipo: interesse
-    texto: >-
-      Interesse declarado em Product Management, IA aplicada a negócios,
-      agentes de IA, automação de processos, análise de sistemas e dados.
+    tipo: formacao
+    texto: Ensino médio completo no Colégio Estadual da Polícia Militar de Goiás - Gabriel Issa (2017-2023).
+    fonte: currículo, seção Education
+
+  # --- Experiência ---
   - id: F4
+    tipo: experiencia
+    texto: >-
+      Estagiária de TI na Prefeitura Municipal de Anápolis desde abril de 2025 (atual),
+      com cerca de 1 ano e 8 meses de estágio em dez/2026.
+    fonte: currículo, seção Work Experience
+
+  - id: F5
+    tipo: experiencia
+    texto: "No estágio: suporte técnico e atendimento a usuários."
+    fonte: currículo, seção Work Experience
+
+  - id: F6
+    tipo: experiencia
+    texto: "No estágio: suporte de redes, manutenção de hardware, infraestrutura, diagnóstico e resolução de problemas técnicos."
+    fonte: currículo, seção Work Experience
+
+  - id: F7
+    tipo: experiencia
+    texto: Experiência em ambiente corporativo (setor público), por meio do estágio na Prefeitura de Anápolis.
+    fonte: currículo, Resumo Profissional
+
+  # --- Idiomas ---
+  - id: F8
+    tipo: idioma
+    nivel: intermediario
+    texto: Inglês intermediário; certificado de inglês básico com 80 horas; cursando inglês avançado (Duolingo).
+    fonte: currículo, seção Languages, e informado por ela em 09/12/2026
+
+  - id: F9
+    tipo: idioma
+    nivel: basico
+    texto: Espanhol básico.
+    fonte: currículo, seção Languages
+
+  # --- Conhecimentos técnicos declarados (nível básico, segundo o próprio currículo) ---
+  - id: F10
+    tipo: conhecimento
+    nivel: basico
+    texto: Conhecimentos básicos de programação em Python, Node.js, C e C++.
+    fonte: currículo, Resumo Profissional
+
+  - id: F11
+    tipo: conhecimento
+    nivel: basico
+    texto: Conhecimentos básicos em banco de dados.
+    fonte: currículo, Resumo Profissional
+
+  - id: F12
+    tipo: conhecimento
+    nivel: basico
+    texto: Conhecimentos básicos na aplicação de tecnologias de IA para otimização de processos e resolução de problemas.
+    fonte: currículo, Resumo Profissional
+
+  - id: F13
+    tipo: conhecimento
+    texto: >-
+      Conhecimentos declarados em gestão e análise de projetos, levantamento e análise de requisitos,
+      organização de demandas, acompanhamento de processos e melhoria contínua (sem experiência
+      profissional específica descrita).
+    fonte: currículo, Resumo Profissional
+
+  # --- Soft skills declaradas ---
+  - id: F14
     tipo: competencia_declarada
     texto: >-
-      Competências que ela declara: liderança, comunicação, criatividade,
-      resolução de problemas, pensamento analítico, organização e planejamento,
-      traduzir necessidades de usuários em soluções.
+      Declara: facilidade de aprendizado e adaptação; comunicação interpessoal e trabalho em equipe;
+      proatividade e autonomia; gestão de prioridades e compromisso com prazos; pensamento inovador
+      voltado a tecnologia e automação; alinhar visão técnica às necessidades de negócio; resiliência sob pressão.
+    fonte: currículo, seção Soft Skills
+
+  # --- Interesses (só alinhamento de área) ---
+  - id: F15
+    tipo: interesse
+    texto: >-
+      Interesse em Product Management, Inteligência Artificial, agentes de IA, automação de processos,
+      Engenharia de Software, Cloud Computing, análise de sistemas e dados e desenvolvimento de produtos digitais.
+    fonte: currículo, Resumo Profissional, e conversa de 08/12/2026
