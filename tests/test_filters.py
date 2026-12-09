@@ -80,3 +80,10 @@ def test_known_graduation_outside_window_drops(rules, profile):
     p = {**profile, "formacao": {**profile["formacao"], "previsao_formatura": "2029-12"}}
     d = filters.evaluate(job(description="Formatura entre jul/2027 e dez/2028."), rules, p, TODAY)
     assert not d.keep
+
+
+def test_years_about_the_company_are_ignored():
+    assert filters.years_required("Somos uma empresa com mais de 30 anos de experiência no mercado.") is None
+    assert filters.years_required("Há 12 anos de experiência no mercado, a empresa lidera o setor.") is None
+    assert filters.years_required("Requisitos: 3 anos de experiência com produto.") == 3
+    assert filters.years_required("Experiência: 40 anos de experiência em tudo") is None

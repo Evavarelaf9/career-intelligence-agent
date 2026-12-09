@@ -92,8 +92,8 @@ def run(dry_run: bool = False, no_ai: bool = False) -> RunReport:
     by_name = {c.name: c for c in companies}
 
     evaluator: Evaluator = HeuristicEvaluator() if no_ai else make_evaluator(
-        cfg.anthropic_api_key, cfg.anthropic_model, STATE_DIR / "ai_cache.json", cfg.github_token, cfg.github_model)
-    model_name = {"anthropic": cfg.anthropic_model, "github-models": cfg.github_model}.get(evaluator.name, "")
+        cfg.anthropic_api_key, cfg.anthropic_model, STATE_DIR / "ai_cache.json")
+    model_name = cfg.anthropic_model if evaluator.name == "anthropic" else ""
     report = RunReport(started=datetime.now(tz).strftime("%d/%m/%Y %H:%M"),
                        evaluator=evaluator.name + (f" ({model_name})" if model_name else ""),
                        dry_run=dry_run)
@@ -130,7 +130,7 @@ def run(dry_run: bool = False, no_ai: bool = False) -> RunReport:
         report.errors.append(f"{len(candidates) - cfg.max_ai_evaluations} vagas ficaram para amanhã (limite de avaliações por dia).")
         candidates = candidates[: cfg.max_ai_evaluations]
 
-    threshold = rules["nota_minima_para_registrar"]
+    threshold = rules["nota_minima_para_registrar"] if evaluator.evidence_based else rules["nota_minima_heuristica"]
     for job, flags in candidates:
         try:
             av = evaluator.evaluate(job, profile)
@@ -150,7 +150,7 @@ def run(dry_run: bool = False, no_ai: bool = False) -> RunReport:
             except Exception as exc:
                 report.errors.append(f"Notion recusou {job.title}: {str(exc)[:200]}")
 
-    if isinstance(evaluator, AnthropicEvaluator):  # inclui o GitHubModelsEvaluator
+    if isinstance(evaluator, AnthropicEvaluator):
         evaluator.save_cache()
     finish(report, cfg, dry_run)
     return report

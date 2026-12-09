@@ -74,7 +74,7 @@ def observations(job: Job, av: Avaliacao, sc: Score, flags: list[str], evidence_
     partes = ", ".join(f"{k} {v:g}" for k, v in sc.partes.items())
     lines.append(f"Nota por critério: {partes}.")
     if not evidence_based:
-        lines.append("Avaliação heurística, sem IA: requisitos não analisados.")
+        lines.append("AGUARDA AVALIAÇÃO DO CLAUDE: nota heurística, requisitos ainda não analisados.")
     lines.append("Registrada pelo worker automático.")
     return "\n".join(lines)
 

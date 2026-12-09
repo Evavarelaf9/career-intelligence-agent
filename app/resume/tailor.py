@@ -49,19 +49,6 @@ def build_prompt(job: Job, profile: dict[str, Any], base: dict[str, Any], idioma
     )
 
 
-class GitHubTailor:
-    """Mesma adaptação pelo GitHub Models gratuito, com o prompt compacto."""
-
-    def __init__(self, token: str, model: str):
-        from app.llm import GitHubModels
-
-        self.client = GitHubModels(token, model)
-
-    def tailor(self, job: Job, profile: dict[str, Any], base: dict[str, Any], idioma: str) -> CurriculoAdaptado:
-        cv = self.client.parse(SYSTEM, build_prompt(job, profile, base, idioma, compact=True), CurriculoAdaptado, max_tokens=4000)
-        return cv.model_copy(update={"idioma": idioma})
-
-
 class Tailor:
     def __init__(self, api_key: str, model: str):
         import anthropic

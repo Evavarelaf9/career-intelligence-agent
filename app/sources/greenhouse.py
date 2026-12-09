@@ -9,17 +9,21 @@ from __future__ import annotations
 
 from app.models import Job
 from app.pipeline.normalize import infer_modalidade, infer_nivel
-from app.sources.base import Company, Connector, get_json, parse_date
+from app.sources.base import BoardNotFound, Company, Connector, get_json, parse_date
 from app.text import html_to_text
 
 BASE = "https://boards-api.greenhouse.io/v1/boards"
+BASE_EU = "https://boards-api.eu.greenhouse.io/v1/boards"  # quadros hospedados na região europeia
 
 
 class GreenhouseConnector(Connector):
     ats = "greenhouse"
 
     def fetch(self, company: Company) -> list[Job]:
-        data = get_json(self.client, f"{BASE}/{company.board}/jobs", content="true")
+        try:
+            data = get_json(self.client, f"{BASE}/{company.board}/jobs", content="true")
+        except BoardNotFound:
+            data = get_json(self.client, f"{BASE_EU}/{company.board}/jobs", content="true")
         return [self.to_job(company, item) for item in data.get("jobs", [])]
 
     @staticmethod

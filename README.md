@@ -44,18 +44,19 @@ Faça na ordem. Tudo leva uns 30 minutos.
 5. Abra o banco "Assistente de Carreira — Vagas e Candidaturas" → menu `…` no canto → **Conexões** →
    adicione "Career Agent". Sem isso, a integração não enxerga o banco.
 
-### 3. IA gratuita (nada a fazer)
+### 3. Avaliação gratuita (nada a fazer)
 
-A avaliação das vagas e a adaptação do currículo usam o **GitHub Models**, que é gratuito para contas pessoais,
-com limite diário de uso. O próprio GitHub Actions entrega o acesso (permissão `models: read` nos workflows):
-não há chave para criar nem cartão para cadastrar. O modelo padrão é `openai/gpt-4.1-mini`; para trocar, crie a
-variável `GITHUB_MODEL` em Settings → Secrets and variables → Actions → Variables.
+O robô do GitHub coleta as vagas, aplica os filtros e dá uma **nota heurística**, sem IA e sem custo. As vagas que
+passam vão para o Notion com a observação "AGUARDA AVALIAÇÃO DO CLAUDE". A **busca diária no Claude**, que roda às
+7h41 e faz parte da sua assinatura, lê essas linhas, avalia cada vaga requisito por requisito contra o seu perfil e
+atualiza a nota. Por isso o robô roda às 6h20: as vagas já estão no Notion quando o Claude começa.
 
-Limites do plano gratuito: o worker avalia até 40 vagas por dia e guarda cada avaliação em cache, para não gastar
-duas vezes. Se o limite diário acabar, as vagas restantes ficam para o dia seguinte. Se a adaptação do currículo
-não couber no limite, o workflow entrega o currículo-base e avisa no kit.
+O currículo adaptado também sai de graça: peça ao Claude na conversa ("faça o currículo para a vaga X"), que ele
+gera com o mesmo currículo-base e o mesmo validador deste repositório. O workflow "Currículo para uma vaga" sem chave
+de IA entrega o currículo-base.
 
-**Opcional e pago:** com o segredo `ANTHROPIC_API_KEY`, o Claude passa a ser usado no lugar do GitHub Models.
+**Opcional e pago:** com o segredo `ANTHROPIC_API_KEY`, o próprio robô avalia as vagas e adapta o currículo por IA.
+(O GitHub Models, que daria IA gratuita dentro do GitHub, foi descontinuado em 30/07/2026.)
 
 ### 4. Segredos no GitHub
 

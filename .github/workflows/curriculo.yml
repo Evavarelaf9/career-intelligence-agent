@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: read
-  models: read  # libera o GitHub Models gratuito para o GITHUB_TOKEN
 
 jobs:
   gerar:
@@ -45,9 +44,7 @@ jobs:
         env:
           VAGA: ${{ inputs.vaga }}
           IDIOMA: ${{ inputs.idioma }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional e pago; sem ela usa o GitHub Models
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_MODEL: ${{ vars.GITHUB_MODEL || 'openai/gpt-4.1-mini' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional e paga
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           RESUME_PHONE: ${{ secrets.RESUME_PHONE }}

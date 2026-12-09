@@ -2,9 +2,10 @@ name: Busca diária de vagas
 
 on:
   schedule:
-    # 10:40 UTC = 7:40 em Brasília (UTC-3, sem horário de verão).
+    # 09:20 UTC = 6:20 em Brasília (UTC-3, sem horário de verão). Roda antes da busca diária
+    # no Claude (7h41), que avalia com IA as vagas que este robô registrar.
     # O GitHub pode atrasar execuções agendadas em alguns minutos.
-    - cron: "40 10 * * *"
+    - cron: "20 9 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -14,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  models: read  # libera o GitHub Models gratuito para o GITHUB_TOKEN
 
 concurrency:
   group: busca-diaria
@@ -43,9 +43,7 @@ jobs:
 
       - name: Rodar o worker
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional e pago; sem ela usa o GitHub Models
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_MODEL: ${{ vars.GITHUB_MODEL || 'openai/gpt-4.1-mini' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # opcional e paga
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}

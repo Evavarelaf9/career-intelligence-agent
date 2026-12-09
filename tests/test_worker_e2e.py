@@ -31,6 +31,7 @@ def test_full_run_dry(monkeypatch, tmp_path):
     respx.get("https://boards-api.greenhouse.io/v1/boards/exemplo/jobs").mock(
         return_value=httpx.Response(200, json=fixture("greenhouse_jobs.json")))
     respx.get("https://boards-api.greenhouse.io/v1/boards/naoexiste/jobs").mock(return_value=httpx.Response(404))
+    respx.get("https://boards-api.eu.greenhouse.io/v1/boards/naoexiste/jobs").mock(return_value=httpx.Response(404))
     respx.get("https://api.lever.co/v0/postings/exemplo").mock(
         return_value=httpx.Response(200, json=fixture("lever_postings.json")))
     respx.get("https://api.ashbyhq.com/posting-api/job-board/exemplo").mock(

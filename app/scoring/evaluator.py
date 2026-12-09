@@ -126,24 +126,6 @@ class AnthropicEvaluator:
             self.cache_path.write_text(json.dumps(self.cache, ensure_ascii=False), encoding="utf-8")
 
 
-class GitHubModelsEvaluator(AnthropicEvaluator):
-    """Mesma avaliação, pelo GitHub Models gratuito. Mesmo cache e mesma regra anti-invenção."""
-
-    name = "github-models"
-
-    def __init__(self, token: str, model: str, cache_path: Path | None = None):
-        from app.llm import GitHubModels
-
-        self.client = GitHubModels(token, model)
-        self.model = model
-        self.cache_path = cache_path
-        self.cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path and cache_path.exists() else {}
-        self.calls = 0
-
-    def _ask(self, user: str) -> Avaliacao:
-        return self.client.parse(SYSTEM, user, Avaliacao)
-
-
 class HeuristicEvaluator:
     """Sem IA: classifica a área pelo título e não afirma nenhum requisito como atendido."""
 
@@ -176,11 +158,9 @@ class HeuristicEvaluator:
         )
 
 
-def make_evaluator(api_key: str | None, model: str, cache_path: Path | None,
-                   github_token: str | None = None, github_model: str = "openai/gpt-4.1-mini") -> Evaluator:
-    """Ordem: chave da Anthropic (paga) > GitHub Models (gratuito) > heurístico (sem IA)."""
+def make_evaluator(api_key: str | None, model: str, cache_path: Path | None) -> Evaluator:
+    """Com a chave da Anthropic (opcional, paga), avalia por IA. Sem ela, usa o heurístico gratuito,
+    e a busca diária no Claude completa a avaliação das vagas registradas."""
     if api_key:
         return AnthropicEvaluator(api_key, model, cache_path)
-    if github_token:
-        return GitHubModelsEvaluator(github_token, github_model, cache_path)
     return HeuristicEvaluator()

@@ -122,3 +122,6 @@ classes:
 
 # Só vai para o Notion a vaga com nota igual ou maior que esta.
 nota_minima_para_registrar: 60
+# Sem IA (avaliador heurístico), a nota não olha os requisitos e vai no máximo a 80.
+# O corte é mais alto para mandar ao Notion só o que tem cara de estágio ou júnior na área.
+nota_minima_heuristica: 68

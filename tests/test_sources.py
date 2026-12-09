@@ -31,8 +31,18 @@ def test_greenhouse_parses_escaped_html_and_fields(company):
 @respx.mock
 def test_greenhouse_404_is_board_not_found(company):
     respx.get("https://boards-api.greenhouse.io/v1/boards/exemplo/jobs").mock(return_value=httpx.Response(404))
+    respx.get("https://boards-api.eu.greenhouse.io/v1/boards/exemplo/jobs").mock(return_value=httpx.Response(404))
     with httpx.Client() as client, pytest.raises(BoardNotFound):
         GreenhouseConnector(client).fetch(company)
+
+
+@respx.mock
+def test_greenhouse_falls_back_to_eu_region(company):
+    respx.get("https://boards-api.greenhouse.io/v1/boards/exemplo/jobs").mock(return_value=httpx.Response(404))
+    respx.get("https://boards-api.eu.greenhouse.io/v1/boards/exemplo/jobs").mock(
+        return_value=httpx.Response(200, json=fixture("greenhouse_jobs.json")))
+    with httpx.Client() as client:
+        assert len(GreenhouseConnector(client).fetch(company)) == 5
 
 
 @respx.mock

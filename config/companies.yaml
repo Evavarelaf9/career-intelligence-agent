@@ -6,7 +6,8 @@
 #   - Lever:      jobs.lever.co/<board>
 #   - Ashby:      jobs.ashbyhq.com/<board>
 # status:
-#   - verificado: o quadro foi encontrado com vagas publicadas em dez/2026
+#   - verificado: o quadro respondeu no ensaio de 09/12/2026 ou foi conferido na web
+#   - nao_encontrado: a API respondeu 404; a linha fica com "ativo: false" até ser corrigida
 #   - a_confirmar: a empresa provavelmente usa esse ATS, mas o identificador
 #     não foi conferido. Se o worker registrar "quadro não encontrado",
 #     corrija o board ou desative a linha.
@@ -30,9 +31,11 @@ companies:
   - name: Zenvia
     ats: greenhouse
     board: zenvia
-    status: verificado
+    status: a_confirmar
     prioridade: 2
-    notas: Tem vagas júnior remotas.
+    notas: >-
+      O quadro job-boards.greenhouse.io/zenvia existe, mas a API respondeu 404 no ensaio de 09/12/2026.
+      O conector agora tenta também a região europeia; se continuar falhando, desative.
 
   - name: Blip
     ats: greenhouse
@@ -76,10 +79,11 @@ companies:
     prioridade: 2
 
   - name: CloudWalk
-    ats: greenhouse
+    ats: lever
     board: cloudwalk
-    status: a_confirmar
+    status: verificado
     prioridade: 2
+    notas: Corrigido em 09/12/2026 (usa Lever, não Greenhouse). Tem vagas de aprendiz remoto.
 
   - name: QuintoAndar
     ats: greenhouse
@@ -89,9 +93,10 @@ companies:
 
   - name: Hotmart
     ats: greenhouse
-    board: hotmart
-    status: a_confirmar
+    board: hotmartcareersbr
+    status: verificado
     prioridade: 2
+    notas: Corrigido em 09/12/2026. Quadro na região europeia do Greenhouse (o conector tenta as duas).
 
   - name: EBANX
     ats: greenhouse
@@ -114,33 +119,38 @@ companies:
   - name: Creditas
     ats: lever
     board: creditas
-    status: a_confirmar
+    status: nao_encontrado
+    ativo: false
     prioridade: 2
-    notas: Programa de Estágio "Builders".
+    notas: Quadro não encontrado no Lever (09/12/2026). Descobrir o ATS atual antes de reativar.
 
   - name: Loft
     ats: lever
     board: loft
-    status: a_confirmar
+    status: nao_encontrado
+    ativo: false
     prioridade: 3
 
   - name: Olist
     ats: lever
     board: olist
-    status: a_confirmar
+    status: nao_encontrado
+    ativo: false
     prioridade: 3
 
   - name: Cora
     ats: ashby
     board: cora
-    status: a_confirmar
+    status: nao_encontrado
+    ativo: false
     prioridade: 2
 
   - name: Tractian
-    ats: ashby
+    ats: lever
     board: tractian
-    status: a_confirmar
+    status: verificado
     prioridade: 2
+    notas: Corrigido em 09/12/2026 (usa Lever). Foco em pleno e trainee de vendas; poucas vagas de estágio.
 
 # Empresas cujo ATS ainda não tem conector (Gupy, Workable). Ficam aqui
 # para não se perderem; a busca diária no Claude cobre essas fontes por enquanto.

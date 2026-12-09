@@ -90,14 +90,12 @@ def main(argv: list[str] | None = None) -> int:
     removed: list[str] = []
     tailor = None
     if not args.no_ai:
-        from app.resume.tailor import GitHubTailor, Tailor
+        from app.resume.tailor import Tailor
 
         if cfg.anthropic_api_key:
             tailor = Tailor(cfg.anthropic_api_key, cfg.anthropic_model)
-        elif cfg.github_token:
-            tailor = GitHubTailor(cfg.github_token, cfg.github_model)
         else:
-            print("Sem IA configurada (ANTHROPIC_API_KEY ou GITHUB_TOKEN): gerando o currículo-base.")
+            print("Sem ANTHROPIC_API_KEY: gerando o currículo-base. Para adaptar de graça, peça ao Claude na conversa.")
     cv = base_as_tailored(base, "pt")
     if tailor:
         try:

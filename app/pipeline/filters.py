@@ -50,8 +50,21 @@ def graduation_window(text: str) -> tuple[date, date] | None:
     return (start, end) if start <= end else None
 
 
+_EMPRESA = re.compile(r"(empresa|companhia|mercado|historia|trajetoria|fundad|tradicao|atuando|presente|lider|company)")
+
+
 def years_required(text: str) -> int | None:
-    found = [int(n) for n in _ANOS.findall(fold(text))]
+    """Anos de experiência pedidos à pessoa candidata.
+
+    Ignora números acima de 15 e frases sobre a empresa ("mais de 30 anos de experiência no mercado").
+    """
+    folded = fold(text)
+    found = []
+    for m in _ANOS.finditer(folded):
+        n = int(m.group(1))
+        context = folded[max(0, m.start() - 60): m.end() + 40]
+        if n <= 15 and not _EMPRESA.search(context):
+            found.append(n)
     return min(found) if found else None
 
 
