@@ -139,7 +139,7 @@ pytest                           # testes
 - **Não testado contra as APIs ao vivo.** O ambiente onde o código foi escrito não tinha acesso de rede a
   esses sites. Os formatos seguem a documentação oficial de cada ATS, e os testes usam respostas montadas a
   partir dela. Por isso a primeira rodada deve ser um ensaio.
-- Gupy, Workable, LinkedIn e Indeed não têm conector. A busca diária no Claude continua cobrindo essas fontes.
+- Gupy, LinkedIn e Indeed não têm conector, por causa dos termos de uso (ver ADR-011). Elas entram pelos alertas oficiais de vagas que chegam no seu Gmail, lidos pela busca diária no Claude (só leitura). Workable e sites de carreira continuam cobertos pela busca do Claude.
 - Sem painel web e sem ajuste automático de pesos: ficam para as próximas fases (veja o roadmap no doc de análise).
 - Datas: o agendamento usa UTC (10:40 = 7:40 em Brasília). Se o horário de verão voltar, ajuste o `cron`.
 

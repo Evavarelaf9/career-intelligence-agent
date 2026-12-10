@@ -39,3 +39,8 @@ A IA nunca dá a nota final.
 ## ADR-010 — Regra anti-invenção aplicada em código
 Um requisito só pode ficar como "atende" ou "parcial" se citar um fato existente em `config/profile.yaml`.
 O código rebaixa para "sem informação" qualquer veredito sem fato válido, seja qual for a resposta da IA.
+
+## ADR-011 — Gupy, LinkedIn e Indeed entram por alertas de e-mail, não por conector
+Os termos de uso da Gupy para candidatos proíbem "agregar, copiar ou duplicar partes" da plataforma, e ela não tem API oficial para candidatos (a API dela é para empresas clientes). LinkedIn e Indeed bloqueiam leitura automática.
+Decisão (10/12/2026): nenhum conector no robô para essas plataformas. Ela assina os alertas oficiais de vagas (LinkedIn e Indeed diários, recomendações da Gupy a cada 2 semanas) e a busca diária no Claude lê esses e-mails no Gmail, só leitura, confere cada vaga na página oficial e registra no Notion.
+Custo zero e dentro dos termos de uso. Vaga de alerta sem página oficial encontrada entra como "NÃO VERIFICADA", com nota no máximo 70.
