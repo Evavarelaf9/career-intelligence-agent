@@ -44,3 +44,9 @@ O código rebaixa para "sem informação" qualquer veredito sem fato válido, se
 Os termos de uso da Gupy para candidatos proíbem "agregar, copiar ou duplicar partes" da plataforma, e ela não tem API oficial para candidatos (a API dela é para empresas clientes). LinkedIn e Indeed bloqueiam leitura automática.
 Decisão (10/12/2026): nenhum conector no robô para essas plataformas. Ela assina os alertas oficiais de vagas (LinkedIn e Indeed diários, recomendações da Gupy a cada 2 semanas) e a busca diária no Claude lê esses e-mails no Gmail, só leitura, confere cada vaga na página oficial e registra no Notion.
 Custo zero e dentro dos termos de uso. Vaga de alerta sem página oficial encontrada entra como "NÃO VERIFICADA", com nota no máximo 70.
+
+## ADR-012 — Aprendizado com as decisões dela (Fase 4)
+O robô lê no Notion as vagas que ela recusou (com o "Motivo da recusa") e as que aprovou, e ajusta a **prioridade** de vagas novas com regras simples (`app/learning.py`):
+empresa recusada 2+ vezes e nunca aprovada, ou recusada por motivo da empresa: −10; palavra do cargo presente em 2+ recusas e em nenhuma aprovação: −5; palavra presente em 2+ aprovações e em nenhuma recusa: +3; presencial ou híbrido recusado 2+ vezes por causa do local: −5. O ajuste fica entre −15 e +5.
+A **Compatibilidade não muda**: ela continua medindo só o encaixe com os requisitos. O ajuste decide se a vaga entra no Notion (prioridade ≥ nota mínima) e a ordem no relatório, e é explicado nas observações da vaga e na seção "Aprendizado" do relatório.
+Por que regras e não um modelo: com poucas decisões, um modelo erraria muito e ela não conseguiria conferir. As regras exigem 2 decisões parecidas, então uma recusa isolada nunca muda nada.

@@ -93,6 +93,16 @@ Se uma rodada falhar, o GitHub manda e-mail para você.
 - **`config/scoring.yaml`** — pesos, cidades aceitas, termos de área, nota mínima. Se você recusar muitas
   vagas pelo mesmo motivo, é aqui que se corrige.
 
+## Aprendizado com as suas decisões (Fase 4)
+
+Quando você muda o Status de uma vaga no Notion para **Recusada por mim** (e escreve o **Motivo da recusa**) ou para **Aprovada por mim**, o robô aprende com isso na rodada seguinte:
+
+- empresa recusada 2 vezes (e nunca aprovada), ou recusada por motivo da empresa: prioridade −10;
+- palavra do cargo que aparece em 2 recusas e em nenhuma aprovação: −5; em 2 aprovações e nenhuma recusa: +3;
+- presencial ou híbrido recusado 2 vezes por causa do local: −5.
+
+O ajuste vai de −15 a +5 e **não muda a Compatibilidade**: só decide se a vaga entra no Notion e a ordem no relatório. Cada vaga ajustada diz o motivo nas observações, e o relatório tem a seção "Aprendizado com suas decisões". Uma recusa sozinha nunca muda nada; são precisas 2 decisões parecidas.
+
 ## Currículo adaptado para uma vaga (Fase 2)
 
 Quando você aprovar uma vaga, gere um currículo feito para ela:

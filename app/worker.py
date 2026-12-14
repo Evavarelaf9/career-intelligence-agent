@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 from app.config import STATE_DIR, Settings, load_yaml, settings
 from app.emailer import send_report
+from app.learning import aprender
 from app.models import Job
 from app.pipeline import filters
 from app.pipeline.dedup import Seen, canonical_url
@@ -109,6 +110,9 @@ def run(dry_run: bool = False, no_ai: bool = False) -> RunReport:
     else:
         report.errors.append("NOTION_TOKEN ausente: nada será gravado no Notion.")
 
+    prefs = aprender(rows)
+    report.aprendizado = prefs.resumo()
+
     jobs, open_urls = collect(companies, cfg, report)
     mark_closed(rows, open_urls, store, report, dry_run)
 
@@ -139,14 +143,16 @@ def run(dry_run: bool = False, no_ai: bool = False) -> RunReport:
             continue
         report.evaluated += 1
         sc = score(job, av, rules, today)
-        if sc.total < threshold:
+        ajuste, por_que = prefs.ajuste(job)
+        item = Selected(job=job, score=sc, resumo=av.resumo, flags=flags, ajuste=ajuste)
+        if item.prioridade < threshold:
             report.below_threshold += 1
-            report.near.append(Selected(job=job, score=sc, resumo=av.resumo, flags=flags))
+            report.near.append(item)
             continue
-        report.selected.append(Selected(job=job, score=sc, resumo=av.resumo, flags=flags))
+        report.selected.append(item)
         if store and not dry_run:
             try:
-                store.create(page_properties(job, av, sc, flags, evaluator.evidence_based, today))
+                store.create(page_properties(job, av, sc, flags, evaluator.evidence_based, today, por_que))
                 report.written += 1
             except Exception as exc:
                 report.errors.append(f"Notion recusou {job.title}: {str(exc)[:200]}")

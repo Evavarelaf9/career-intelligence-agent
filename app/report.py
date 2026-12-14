@@ -24,6 +24,11 @@ class Selected:
     score: Score
     resumo: str
     flags: list[str] = field(default_factory=list)
+    ajuste: int = 0  # Fase 4: ajuste de prioridade pelas decisões dela (não muda a nota)
+
+    @property
+    def prioridade(self) -> float:
+        return self.score.total + self.ajuste
 
 
 @dataclass
@@ -44,13 +49,14 @@ class RunReport:
     closed_marked: int = 0
     errors: list[str] = field(default_factory=list)
     dry_run: bool = False
+    aprendizado: list[str] = field(default_factory=list)
 
     def discard(self, reason: str) -> None:
         key = reason.split("(")[0].strip()
         self.discarded[key] = self.discarded.get(key, 0) + 1
 
     def ordered(self) -> list[Selected]:
-        return sorted(self.selected, key=lambda s: s.score.total, reverse=True)
+        return sorted(self.selected, key=lambda s: s.prioridade, reverse=True)
 
     def markdown(self) -> str:
         lines = [
@@ -70,18 +76,23 @@ class RunReport:
         if self.companies_failed or self.errors:
             lines += ["", "**Erros:**"] + [f"- {e}" for e in self.companies_failed + self.errors]
         if self.selected:
-            lines += ["", "| Nota | Classe | Cargo | Empresa | Modalidade |", "| --- | --- | --- | --- | --- |"]
+            lines += ["", "| Nota | Ajuste | Classe | Cargo | Empresa | Modalidade |", "| --- | --- | --- | --- | --- | --- |"]
             for s in self.ordered():
                 title = s.job.title.replace("|", "/")
                 link = safe_url(s.job.url)
                 cell = f"[{title}]({link})" if link else title
-                lines.append(f"| {s.score.total:g} | {s.score.classe} | {cell} | {s.job.company} | {s.job.modalidade.value} |")
+                lines.append(f"| {s.score.total:g} | {s.ajuste:+d} | {s.score.classe} | {cell} | "
+                             f"{s.job.company} | {s.job.modalidade.value} |")
         else:
             lines += ["", "Nenhuma vaga nova acima da nota mínima hoje."]
+        if self.aprendizado:
+            lines += ["", "**Aprendizado com suas decisões no Notion:**"] + [f"- {x}" for x in self.aprendizado]
         if self.near:
-            top = sorted(self.near, key=lambda s: s.score.total, reverse=True)[:8]
+            top = sorted(self.near, key=lambda s: s.prioridade, reverse=True)[:8]
             lines += ["", "**Quase lá (abaixo do corte, só para conferência):**"]
-            lines += [f"- {s.score.total:g} · {s.job.title} · {s.job.company} · {s.job.modalidade.value}" for s in top]
+            for s in top:
+                extra = f" ({s.ajuste:+d})" if s.ajuste else ""
+                lines.append(f"- {s.score.total:g}{extra} · {s.job.title} · {s.job.company} · {s.job.modalidade.value}")
         return "\n".join(lines)
 
     def html(self) -> str:

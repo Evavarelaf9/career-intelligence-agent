@@ -39,6 +39,8 @@ class ExistingRow:
     company: str
     url: str
     status: str
+    motivo: str = ""
+    modalidade: str = ""
 
 
 def _plain(prop: dict | None) -> str:
@@ -58,7 +60,8 @@ def _text(value: str) -> dict:
     return {"rich_text": [{"type": "text", "text": {"content": value[:TEXT_LIMIT]}}]} if value else {"rich_text": []}
 
 
-def observations(job: Job, av: Avaliacao, sc: Score, flags: list[str], evidence_based: bool) -> str:
+def observations(job: Job, av: Avaliacao, sc: Score, flags: list[str], evidence_based: bool,
+                 ajuste: list[str] | None = None) -> str:
     atende = [r.texto for r in av.requisitos if r.veredito == "atende"]
     parcial = [r.texto for r in av.requisitos if r.veredito == "parcial"]
     falta = [r.texto for r in av.requisitos if r.veredito in ("nao_atende", "sem_informacao") and r.tipo == "obrigatorio"]
@@ -73,13 +76,16 @@ def observations(job: Job, av: Avaliacao, sc: Score, flags: list[str], evidence_
         lines.append("Atenção: " + "; ".join(flags))
     partes = ", ".join(f"{k} {v:g}" for k, v in sc.partes.items())
     lines.append(f"Nota por critério: {partes}.")
+    if ajuste:
+        lines.append("Prioridade ajustada pelas suas decisões (a Compatibilidade não muda): " + "; ".join(ajuste) + ".")
     if not evidence_based:
         lines.append("AGUARDA AVALIAÇÃO DO CLAUDE: nota heurística, requisitos ainda não analisados.")
     lines.append("Registrada pelo worker automático.")
     return "\n".join(lines)
 
 
-def page_properties(job: Job, av: Avaliacao, sc: Score, flags: list[str], evidence_based: bool, today: date) -> dict:
+def page_properties(job: Job, av: Avaliacao, sc: Score, flags: list[str], evidence_based: bool, today: date,
+                    ajuste: list[str] | None = None) -> dict:
     props: dict = {
         "Cargo": {"title": [{"type": "text", "text": {"content": job.title[:TEXT_LIMIT]}}]},
         "Empresa": _text(job.company),
@@ -91,7 +97,7 @@ def page_properties(job: Job, av: Avaliacao, sc: Score, flags: list[str], eviden
         "Faixa salarial": _text(job.salary or "Não divulgada"),
         "Plataforma": {"select": {"name": "Site da empresa"}},
         "Apresentada em": {"date": {"start": today.isoformat()}},
-        "Observações e próximos passos": _text(observations(job, av, sc, flags, evidence_based)),
+        "Observações e próximos passos": _text(observations(job, av, sc, flags, evidence_based, ajuste)),
         "Tipo de contratação": {"select": {"name": TIPO.get(job.nivel, "Outro")}},
     }
     if job.modalidade in MODALIDADE:
@@ -134,6 +140,7 @@ class NotionStore:
                 rows.append(ExistingRow(
                     page_id=page["id"], title=_plain(p.get("Cargo")), company=_plain(p.get("Empresa")),
                     url=_plain(p.get("Link")), status=_plain(p.get("Status")),
+                    motivo=_plain(p.get("Motivo da recusa")), modalidade=_plain(p.get("Modalidade")),
                 ))
             if not data.get("has_more"):
                 return rows
