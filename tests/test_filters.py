@@ -92,3 +92,20 @@ def test_years_about_the_company_are_ignored():
 def test_master_and_architect_titles_are_senior(rules, profile):
     for title in ("AI Engineer Master", "Arquiteto de Software", "Product Expert"):
         assert not filters.evaluate(job(title=title, nivel=infer_nivel(title)), rules, profile, TODAY).keep, title
+
+
+def test_seniority_hashtag_in_description_drops_non_intern(rules, profile):
+    # Caso real (CI&T, 11/12): título "AI Orchestrator" sem nível, descrição com "#MidSenior".
+    j = job(title="AI Orchestrator", nivel=Nivel.desconhecido, description="Remote, Brazil. #MidSenior #LI-Remote")
+    d = filters.evaluate(j, rules, profile, TODAY)
+    assert not d.keep and any("#midsenior" in r for r in d.reasons)
+
+
+def test_seniority_hashtag_does_not_drop_internship(rules, profile):
+    j = job(description="Programa de estágio. Mentoria com time #Senior.")
+    assert filters.evaluate(j, rules, profile, TODAY).keep
+
+
+def test_plain_word_senior_in_description_is_not_a_tag(rules, profile):
+    j = job(title="Analista de Produto", nivel=Nivel.desconhecido, description="Você vai trabalhar com pessoas senior.")
+    assert filters.seniority_tag(j.description) is None

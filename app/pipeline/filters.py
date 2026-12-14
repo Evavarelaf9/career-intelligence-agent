@@ -19,6 +19,15 @@ _ANOS = re.compile(
     r"(?:experiencia|experience|atuacao|vivencia)"
 )
 
+# Marcações de senioridade que alguns ATS põem na descrição: "#MidSenior" (CI&T), "#LI-Senior", "#Pleno".
+_TAG_SENIOR = re.compile(r"#\s*(?:li-)?(?:mid-?senior|senior|pleno|especialista|director|executive)\b")
+
+
+def seniority_tag(text: str) -> str | None:
+    m = _TAG_SENIOR.search(fold(text))
+    return m.group(0).replace(" ", "") if m else None
+
+
 # "formatura entre jul/2027 e dez/2028", "conclusão prevista de 06/2027 a 12/2028",
 # "formação entre o 1º semestre de 2028 e o 1º semestre de 2029"
 _SEM = r"(?:(\d)\s*o?\s*semestre\s+de\s+)?"
@@ -89,6 +98,8 @@ def evaluate(job: Job, rules: dict[str, Any], profile: dict[str, Any], today: da
     excluded = any_term(job.title, f["niveis_excluidos"])
     if job.nivel == Nivel.pleno_ou_acima or excluded:
         reasons.append(f"nível acima do alvo ({excluded or job.nivel.value})")
+    elif job.nivel not in (Nivel.estagio, Nivel.trainee) and (tag := seniority_tag(job.description)):
+        reasons.append(f"nível acima do alvo (marcação {tag} na descrição)")
     anos = years_required(job.description)
     if anos is not None and anos > f["anos_experiencia_maximo"]:
         reasons.append(f"exige {anos} anos de experiência")
